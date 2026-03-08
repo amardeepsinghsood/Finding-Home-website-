@@ -9,7 +9,7 @@
     // ========== CONFIG ==========
     const SCROLL_TRIGGER_PERCENT = 30;        // Show after 30% scroll
     const SESSION_KEY = 'fh_popup_shown';
-    const FORM_ENDPOINT = '/forms/enquiry.php';
+    const FORM_ENDPOINT = '/api/enquiry';
 
     // ========== DOM REFS ==========
     const overlay = document.getElementById('popupOverlay');
@@ -56,7 +56,7 @@
 
     // ========== SCROLL TRIGGER ==========
     function initScrollTrigger() {
-        if (sessionStorage.getItem(SESSION_KEY)) return;
+
 
         let triggered = false;
         window.addEventListener('scroll', function onScroll() {
@@ -64,7 +64,7 @@
             const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
             if (scrollPercent >= SCROLL_TRIGGER_PERCENT) {
                 triggered = true;
-                sessionStorage.setItem(SESSION_KEY, '1');
+
                 openPopup();
                 window.removeEventListener('scroll', onScroll);
             }

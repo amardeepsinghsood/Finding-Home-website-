@@ -406,9 +406,11 @@
             <div id="popup-error-message" class="popup-error-message"></div>
             <div id="popup-success-message" class="popup-success-message"></div>
 
-            <form id="popup-enquiry-form" class="popup-form-body" action="/forms/enquiry.php" method="POST">
+            <form id="popup-enquiry-form" class="popup-form-body" action="/api/enquiry" method="POST">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                 <input type="hidden" name="form_source" value="popup">
-                <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off">
+
 
                 <div class="popup-form-group">
                     <label for="popup_full_name">Full Name <span class="required-star">*</span></label>

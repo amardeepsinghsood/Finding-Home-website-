@@ -345,16 +345,17 @@
                     </div>
                 </div>
                 <div class="enquiry-form-container reveal">
-                    <form class="contact-form" id="enquiryForm" method="POST" action="/forms/enquiry.php"
+                    <form class="contact-form" id="enquiryForm" method="POST" action="/api/enquiry"
                         aria-label="Enquiry Form">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                         <input type="hidden" name="project" value="Experion Saatori">
                         <input type="hidden" name="project_slug" value="experion">
                         <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input
                             type="hidden" name="utm_campaign"><input type="hidden" name="landing_page"><input
                             type="hidden" name="referrer">
                         <input type="hidden" name="form_source" value="project">
-                        <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off"
-                            style="position:absolute;left:-9999px;height:0;width:0;overflow:hidden;opacity:0;">
+
                         <div class="form-group"><label for="name" class="form-label">Full Name <span
                                     style="color:#ef4444;">*</span></label><input type="text" id="name" name="full_name"
                                 class="form-input" placeholder="Enter your full name" required minlength="2"
@@ -369,22 +370,27 @@
                         <div class="form-group"><label for="property_type" class="form-label">Property Type <span
                                     style="color:#ef4444;">*</span></label>
                             <select id="property_type" name="property_type" class="form-select" required>
-                                <option value="">-- Select Property Type --</option>
-                                <option value="3 BHK">3 BHK</option>
-                                <option value="3 BHK + Servant">3 BHK + Servant</option>
-                                <option value="4 BHK">4 BHK</option>
-                            </select>
+<option value="">-- Select Property Type --</option>
+                        <option value="1 BHK">1 BHK</option>
+                        <option value="2 BHK">2 BHK</option>
+                        <option value="3 BHK">3 BHK</option>
+                        <option value="4 BHK">4 BHK</option>
+                        <option value="5 BHK">5 BHK</option>
+                        <option value="Penthouse">Penthouse</option>
+                        <option value="Studio">Studio</option>
+                        <option value="Villa">Villa</option>
+                    </select>
                         </div>
                         <div class="form-group"><label for="budget" class="form-label">Budget Range <span
                                     style="color:#ef4444;">*</span></label>
                             <select id="budget" name="budget" class="form-select" required>
-                                <option value="">-- Select Budget Range --</option>
-                                <option value="60L - 1 Cr">&#x20B9;60L - &#x20B9;1 Cr</option>
-                                <option value="1 Cr - 5 Cr">&#x20B9;1 Cr - &#x20B9;5 Cr</option>
-                                <option value="5 Cr - 10 Cr">&#x20B9;5 Cr - &#x20B9;10 Cr</option>
-                                <option value="10 Cr - 20 Cr">&#x20B9;10 Cr - &#x20B9;20 Cr</option>
-                                <option value="20 Cr+">&#x20B9;20 Cr+</option>
-                            </select>
+<option value="">-- Select Budget Range --</option>
+                        <option value="60L - 1 Cr">&#x20B9;60L - &#x20B9;1 Cr</option>
+                        <option value="1 Cr - 3 Cr">&#x20B9;1 Cr - &#x20B9;3 Cr</option>
+                        <option value="3 Cr - 5 Cr">&#x20B9;3 Cr - &#x20B9;5 Cr</option>
+                        <option value="5 Cr - 10 Cr">&#x20B9;5 Cr - &#x20B9;10 Cr</option>
+                        <option value="10 Cr+">&#x20B9;10 Cr+</option>
+                    </select>
                         </div>
                         <div class="form-group"><label for="call_time" class="form-label">Preferred Call Time <span
                                     style="color:#ef4444;">*</span></label>
@@ -490,9 +496,11 @@
             <div id="popup-error-message" class="popup-error-message"></div>
             <div id="popup-success-message" class="popup-success-message"></div>
 
-            <form id="popup-enquiry-form" class="popup-form-body" action="/forms/enquiry.php" method="POST">
+            <form id="popup-enquiry-form" class="popup-form-body" action="/api/enquiry" method="POST">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                 <input type="hidden" name="form_source" value="popup">
-                <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off">
+
 
                 <div class="popup-form-group">
                     <label for="popup_full_name">Full Name <span class="required-star">*</span></label>
@@ -511,15 +519,14 @@
                 <div class="popup-form-group">
                     <label for="popup_property_type">Property Type <span class="required-star">*</span></label>
                     <select id="popup_property_type" name="property_type" required>
-                        <option value="">-- Select Property Type --</option>
-                        <option value="Shops">Shops</option>
-                        <option value="Studio">Studio</option>
-                        <option value="1 BHK">1 BHK Apartments</option>
-                        <option value="2 BHK">2 BHK Apartments</option>
-                        <option value="3 BHK">3 BHK Apartments</option>
-                        <option value="4 BHK">4 BHK Apartments</option>
-                        <option value="5 BHK">5 BHK Apartments</option>
+<option value="">-- Select Property Type --</option>
+                        <option value="1 BHK">1 BHK</option>
+                        <option value="2 BHK">2 BHK</option>
+                        <option value="3 BHK">3 BHK</option>
+                        <option value="4 BHK">4 BHK</option>
+                        <option value="5 BHK">5 BHK</option>
                         <option value="Penthouse">Penthouse</option>
+                        <option value="Studio">Studio</option>
                         <option value="Villa">Villa</option>
                     </select>
                     <span class="field-error">Please select a property type</span>
@@ -528,12 +535,12 @@
                 <div class="popup-form-group">
                     <label for="popup_budget">Budget Range <span class="required-star">*</span></label>
                     <select id="popup_budget" name="budget" required>
-                        <option value="">-- Select Budget Range --</option>
+<option value="">-- Select Budget Range --</option>
                         <option value="60L - 1 Cr">&#x20B9;60L - &#x20B9;1 Cr</option>
-                        <option value="1 Cr - 5 Cr">&#x20B9;1 Cr - &#x20B9;5 Cr</option>
+                        <option value="1 Cr - 3 Cr">&#x20B9;1 Cr - &#x20B9;3 Cr</option>
+                        <option value="3 Cr - 5 Cr">&#x20B9;3 Cr - &#x20B9;5 Cr</option>
                         <option value="5 Cr - 10 Cr">&#x20B9;5 Cr - &#x20B9;10 Cr</option>
-                        <option value="10 Cr - 20 Cr">&#x20B9;10 Cr - &#x20B9;20 Cr</option>
-                        <option value="20 Cr+">&#x20B9;20 Cr+</option>
+                        <option value="10 Cr+">&#x20B9;10 Cr+</option>
                     </select>
                     <span class="field-error">Please select a budget range</span>
                 </div>

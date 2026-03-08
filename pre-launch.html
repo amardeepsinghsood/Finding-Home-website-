@@ -1085,7 +1085,9 @@
             </div>
 
             <div class="notify-form-container reveal">
-                <form class="notify-form" id="notifyForm" action="/forms/enquiry.php" method="POST">
+                <form class="notify-form" id="notifyForm" action="/api/enquiry" method="POST">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                     <input type="hidden" name="project" value="Pre-Launch Notification">
                     <input type="hidden" name="project_slug" value="pre-launch-notify">
                     <input type="email" name="email" placeholder="Enter your email address" required
@@ -1232,10 +1234,12 @@
                     <h3 style="font-size: var(--text-2xl); margin-bottom: var(--space-5); color: var(--black);">Request
                         Information</h3>
 
-                    <form id="prelaunch-enquiry-form" action="/forms/enquiry.php" method="POST">
+                    <form id="prelaunch-enquiry-form" action="/api/enquiry" method="POST">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                         <input type="hidden" name="project" value="Pre-Launch Enquiry">
                         <input type="hidden" name="project_slug" value="pre-launch-enquiry">
-                        <input type="text" name="website" style="display: none;" tabindex="-1" autocomplete="off">
+
 
                         <div class="form-group" style="margin-bottom: var(--space-5);">
                             <label class="form-label"
@@ -1515,9 +1519,11 @@
             <div id="popup-error-message" class="popup-error-message"></div>
             <div id="popup-success-message" class="popup-success-message"></div>
 
-            <form id="popup-enquiry-form" class="popup-form-body" action="/forms/enquiry.php" method="POST">
+            <form id="popup-enquiry-form" class="popup-form-body" action="/api/enquiry" method="POST">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                 <input type="hidden" name="form_source" value="popup">
-                <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off">
+
 
                 <div class="popup-form-group">
                     <label for="popup_full_name">Full Name <span class="required-star">*</span></label>
