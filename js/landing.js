@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const projectSlug = formData.get('project_slug') || 'general';
 
                 // POST to central handler
-                const response = await fetch('/forms/enquiry.php', {
+                const response = await fetch('/api/enquiry', {
                     method: 'POST',
                     body: formData
                 });

@@ -1327,16 +1327,17 @@
                     </div>
                 </div>
                 <div class="enquiry-form-container reveal">
-                    <form class="contact-form" id="landingEnquiryForm" action="/forms/enquiry.php" method="POST"
+                    <form class="contact-form" id="landingEnquiryForm" action="/api/enquiry" method="POST"
                         aria-label="Enquiry Form">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                         <input type="hidden" name="project" value="Levante City Vista">
                         <input type="hidden" name="project_slug" value="levante-city-vista">
                         <input type="hidden" name="form_source" value="landing-page">
                         <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium">
                         <input type="hidden" name="utm_campaign"><input type="hidden" name="landing_page">
                         <input type="hidden" name="referrer">
-                        <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off"
-                            style="position:absolute;left:-9999px;height:0;width:0;overflow:hidden;opacity:0;">
+
 
                         <div class="form-group">
                             <label for="lev_name" class="form-label">Full Name <span
@@ -1357,16 +1358,21 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="lev_type" class="form-label">I am Interested as a <span
+                            <label for="lev_type" class="form-label">Interested in <span
                                     style="color:#ef4444;">*</span></label>
                             <select id="lev_type" name="property_type" class="form-select" required>
-                                <option value="">-- Select Interest Type --</option>
-                                <option value="Investor / Buyer">Investor / Buyer</option>
-                                <option value="Brand / Operator">Brand / Operator</option>
-                                <option value="Corporate / Business">Corporate / Business</option>
-                                <option value="Channel Partner / Broker">Channel Partner / Broker</option>
-                                <option value="Other">Other</option>
-                            </select>
+<option value="">-- Select Property Type --</option>
+                        <option value="1 BHK">1 BHK</option>
+                        <option value="2 BHK">2 BHK</option>
+                        <option value="3 BHK">3 BHK</option>
+                        <option value="4 BHK">4 BHK</option>
+                        <option value="5 BHK">5 BHK</option>
+                        <option value="Penthouse">Penthouse</option>
+                        <option value="Plots">Plots</option>
+                        <option value="Retail Shops">Retail Shops</option>
+                        <option value="Studio">Studio</option>
+                        <option value="Villa">Villa</option>
+                    </select>
                             <span class="form-error">Please select your interest type</span>
                         </div>
 
@@ -1374,13 +1380,13 @@
                             <label for="lev_budget" class="form-label">Budget Range <span
                                     style="color:#ef4444;">*</span></label>
                             <select id="lev_budget" name="budget" class="form-select" required>
-                                <option value="">-- Select Budget Range --</option>
-                                <option value="Below 1 Cr">Below ₹1 Cr</option>
-                                <option value="1 Cr - 3 Cr">₹1 Cr – ₹3 Cr</option>
-                                <option value="3 Cr - 5 Cr">₹3 Cr – ₹5 Cr</option>
-                                <option value="5 Cr - 10 Cr">₹5 Cr – ₹10 Cr</option>
-                                <option value="10 Cr+">₹10 Cr+</option>
-                            </select>
+<option value="">-- Select Budget Range --</option>
+                        <option value="60L - 1 Cr">&#x20B9;60L - &#x20B9;1 Cr</option>
+                        <option value="1 Cr - 3 Cr">&#x20B9;1 Cr - &#x20B9;3 Cr</option>
+                        <option value="3 Cr - 5 Cr">&#x20B9;3 Cr - &#x20B9;5 Cr</option>
+                        <option value="5 Cr - 10 Cr">&#x20B9;5 Cr - &#x20B9;10 Cr</option>
+                        <option value="10 Cr+">&#x20B9;10 Cr+</option>
+                    </select>
                             <span class="form-error">Please select a budget range</span>
                         </div>
 
@@ -1485,10 +1491,12 @@
             <div id="popup-error-message" class="popup-error-message"></div>
             <div id="popup-success-message" class="popup-success-message"></div>
 
-            <form id="popup-enquiry-form" class="popup-form-body" action="/forms/enquiry.php" method="POST">
+            <form id="popup-enquiry-form" class="popup-form-body" action="/api/enquiry" method="POST">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                 <input type="hidden" name="form_source" value="popup">
                 <input type="hidden" name="project" value="Levante City Vista">
-                <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off">
+
 
                 <div class="popup-form-group">
                     <label for="popup_full_name">Full Name <span class="required-star">*</span></label>
@@ -1507,15 +1515,16 @@
                 <div class="popup-form-group">
                     <label for="popup_property_type">Property Type <span class="required-star">*</span></label>
                     <select id="popup_property_type" name="property_type" required>
-                        <option value="">-- Select Property Type --</option>
-                        <option value="Shops">Shops</option>
-                        <option value="Studio">Studio</option>
-                        <option value="1 BHK">1 BHK Apartments</option>
-                        <option value="2 BHK">2 BHK Apartments</option>
-                        <option value="3 BHK">3 BHK Apartments</option>
-                        <option value="4 BHK">4 BHK Apartments</option>
-                        <option value="5 BHK">5 BHK Apartments</option>
+<option value="">-- Select Property Type --</option>
+                        <option value="1 BHK">1 BHK</option>
+                        <option value="2 BHK">2 BHK</option>
+                        <option value="3 BHK">3 BHK</option>
+                        <option value="4 BHK">4 BHK</option>
+                        <option value="5 BHK">5 BHK</option>
                         <option value="Penthouse">Penthouse</option>
+                        <option value="Plots">Plots</option>
+                        <option value="Retail Shops">Retail Shops</option>
+                        <option value="Studio">Studio</option>
                         <option value="Villa">Villa</option>
                     </select>
                     <span class="field-error">Please select a property type</span>
@@ -1524,12 +1533,12 @@
                 <div class="popup-form-group">
                     <label for="popup_budget">Budget Range <span class="required-star">*</span></label>
                     <select id="popup_budget" name="budget" required>
-                        <option value="">-- Select Budget Range --</option>
+<option value="">-- Select Budget Range --</option>
                         <option value="60L - 1 Cr">&#x20B9;60L - &#x20B9;1 Cr</option>
-                        <option value="1 Cr - 5 Cr">&#x20B9;1 Cr - &#x20B9;5 Cr</option>
+                        <option value="1 Cr - 3 Cr">&#x20B9;1 Cr - &#x20B9;3 Cr</option>
+                        <option value="3 Cr - 5 Cr">&#x20B9;3 Cr - &#x20B9;5 Cr</option>
                         <option value="5 Cr - 10 Cr">&#x20B9;5 Cr - &#x20B9;10 Cr</option>
-                        <option value="10 Cr - 20 Cr">&#x20B9;10 Cr - &#x20B9;20 Cr</option>
-                        <option value="20 Cr+">&#x20B9;20 Cr+</option>
+                        <option value="10 Cr+">&#x20B9;10 Cr+</option>
                     </select>
                     <span class="field-error">Please select a budget range</span>
                 </div>

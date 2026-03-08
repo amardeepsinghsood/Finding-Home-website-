@@ -453,10 +453,11 @@
                 </div>
 
                 <div class="contact-form-container reveal">
-                    <form class="contact-form" id="viewingForm" method="POST" action="/forms/enquiry.php">
+                    <form class="contact-form" id="viewingForm" method="POST" action="/api/enquiry">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                         <input type="hidden" name="form_source" value="homepage">
-                        <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off"
-                            style="position:absolute;left:-9999px;height:0;width:0;overflow:hidden;opacity:0;">
+
 
                         <div class="form-group">
                             <label for="name" class="form-label">Full Name <span style="color:#ef4444;">*</span></label>
@@ -633,9 +634,11 @@
             <div id="popup-error-message" class="popup-error-message"></div>
             <div id="popup-success-message" class="popup-success-message"></div>
 
-            <form id="popup-enquiry-form" class="popup-form-body" action="/forms/enquiry.php" method="POST">
+            <form id="popup-enquiry-form" class="popup-form-body" action="/api/enquiry" method="POST">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                 <input type="hidden" name="form_source" value="popup">
-                <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off">
+
 
                 <div class="popup-form-group">
                     <label for="popup_full_name">Full Name <span class="required-star">*</span></label>

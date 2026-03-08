@@ -11,7 +11,25 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(helmet());
+// Enhanced helmet with CSP
+app.use(
+    helmet({
+        contentSecurityPolicy: {
+            directives: {
+                defaultSrc: ["'self'"],
+                scriptSrc: ["'self'", "'unsafe-inline'", "https://www.googletagmanager.com", "https://cdnjs.cloudflare.com"],
+                styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com"],
+                fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
+                imgSrc: ["'self'", "data:", "https://www.googletagmanager.com", "https://*.google-analytics.com"],
+                connectSrc: ["'self'", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"],
+                frameSrc: ["'self'", "https://www.google.com"],
+                objectSrc: ["'none'"],
+                upgradeInsecureRequests: [],
+            },
+        },
+        crossOriginEmbedderPolicy: false, // Sometimes blocks external assets
+    })
+);
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -81,9 +99,16 @@ async function sendMailWithRetry(mailOptions, retries = 3, delay = 1000) {
 app.post('/api/enquiry', enquiryLimiter, async (req, res) => {
     try {
         const {
-            name, email, mobile, project, message, consent,
+            name, email, mobile, project, message, consent, website,
             utm_source, utm_medium, utm_campaign, landing_page, referrer, ga_client_id
         } = req.body;
+
+        // Honeypot check
+        if (website) {
+            console.warn(`Honeypot triggered from IP: ${req.ip}`);
+            // Return 200 OK so bots think they succeeded, but ignore submission
+            return res.status(200).json({ status: 'ok', message: 'enquiry received', id: `ENQ-${Date.now()}` });
+        }
 
         // Validation & Sanitization
         const sName = sanitizeString(name);
