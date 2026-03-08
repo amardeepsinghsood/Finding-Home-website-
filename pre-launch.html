@@ -1,0 +1,1593 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Pre-Launch Projects in Noida — Get early access to Max 105 (Sector 105) and Business Suites by Gaur Group (Sector 22A). Exclusive pricing available. Finding Home.">
+    <meta name="keywords"
+        content="pre-launch projects Noida, Max 105 Sector 105, Business Suites Gaur Group, upcoming projects Noida, Finding Home">
+
+    <title>Pre-Launch Projects | Finding Home — Early Access</title>
+
+    <link rel="canonical" href="https://www.findinghome.in/pre-launch">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/home.css">
+
+    <style>
+        /* Pre-Launch Hero - Enhanced to Match Landing Pages */
+        .prelaunch-hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            margin-top: 70px;
+            background-color: var(--black);
+        }
+
+        .prelaunch-hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+
+        .prelaunch-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.85) 100%);
+        }
+
+        .prelaunch-hero-container {
+            position: relative;
+            z-index: 10;
+            padding: var(--space-10) var(--container-padding) var(--space-12);
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+
+        .prelaunch-badge {
+            display: inline-block;
+            padding: var(--space-2) var(--space-5);
+            background: var(--gold);
+            color: var(--white);
+            font-family: var(--font-sans);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-5);
+        }
+
+        .prelaunch-hero-container h1 {
+            font-size: var(--text-7xl);
+            color: var(--white);
+            margin-bottom: var(--space-4);
+            line-height: 1.05;
+        }
+
+        .prelaunch-hero-container h1 span {
+            display: block;
+            color: var(--gold);
+        }
+
+        .prelaunch-hero-container p {
+            font-size: var(--text-xl);
+            color: var(--grey-light);
+            font-weight: 300;
+            margin-bottom: var(--space-8);
+            max-width: 600px;
+        }
+
+        .prelaunch-hero-actions {
+            display: flex;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .prelaunch-hero {
+                min-height: 60vh;
+            }
+
+            .prelaunch-hero-container h1 {
+                font-size: var(--text-5xl);
+            }
+
+            .prelaunch-hero-actions {
+                flex-direction: column;
+            }
+
+            .prelaunch-hero-actions .btn {
+                width: 100%;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        .scroll-text {
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .scroll-icon {
+            font-size: var(--text-xl);
+        }
+
+        /* Premium Button Styles */
+        .btn-premium {
+            position: relative;
+            padding: var(--space-5) var(--space-8);
+            font-size: var(--text-lg);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+            color: var(--black);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+            transition: left 0.5s ease;
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-premium i {
+            font-size: var(--text-base);
+        }
+
+        .btn-outline-premium {
+            position: relative;
+            padding: var(--space-5) var(--space-8);
+            font-size: var(--text-lg);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .btn-outline-premium:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Benefits Section */
+        .prelaunch-benefits {
+            padding: var(--space-12) 0;
+            background: var(--white);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-6);
+            margin-top: var(--space-8);
+        }
+
+        .benefit-card {
+            background: var(--ivory);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+            background: var(--white);
+        }
+
+        .benefit-icon {
+            font-size: var(--text-4xl);
+            color: var(--gold);
+            margin-bottom: var(--space-4);
+        }
+
+        .benefit-title {
+            font-family: var(--font-sans);
+            font-size: var(--text-lg);
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: var(--space-2);
+        }
+
+        .benefit-description {
+            font-size: var(--text-base);
+            color: var(--grey-medium);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Enhanced Project Cards */
+        .prelaunch-projects {
+            padding: var(--space-12) 0;
+            background: var(--black);
+        }
+
+        .prelaunch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-8);
+            margin-top: var(--space-8);
+        }
+
+        .prelaunch-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #111 0%, #1a1a1a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none;
+            display: block;
+            will-change: transform, box-shadow;
+        }
+
+        .prelaunch-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 80px rgba(197, 167, 103, 0.15);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .prelaunch-card__image {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+        }
+
+        .prelaunch-card__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        .prelaunch-card:hover .prelaunch-card__image img {
+            transform: scale(1.08);
+        }
+
+        .prelaunch-card__image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+            opacity: 0.6;
+            transition: opacity 0.4s ease;
+        }
+
+        .prelaunch-card:hover .prelaunch-card__image::after {
+            opacity: 0.8;
+        }
+
+        .prelaunch-card__badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 8px 18px;
+            background: var(--gold);
+            color: var(--black);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 100px;
+            z-index: 2;
+        }
+
+        .prelaunch-card__content {
+            padding: var(--space-6) var(--space-6) var(--space-8);
+        }
+
+        .prelaunch-card__title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin: 0 0 var(--space-2);
+        }
+
+        .prelaunch-card__location {
+            font-family: var(--font-sans);
+            font-size: var(--text-sm);
+            color: var(--gold);
+            margin-bottom: var(--space-3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .prelaunch-card__tagline {
+            font-family: var(--font-sans);
+            font-size: var(--text-base);
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: var(--space-4);
+            line-height: 1.6;
+        }
+
+        .prelaunch-card__highlights {
+            display: flex;
+            gap: var(--space-3);
+            margin-bottom: var(--space-5);
+            flex-wrap: wrap;
+        }
+
+        .prelaunch-card__highlight {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .prelaunch-card__highlight i {
+            color: var(--gold);
+            font-size: 0.7rem;
+        }
+
+        .prelaunch-card__actions {
+            display: flex;
+            gap: var(--space-3);
+            margin-top: var(--space-4);
+        }
+
+        .prelaunch-card__btn {
+            flex: 1;
+            padding: var(--space-3) var(--space-4);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            text-align: center;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .prelaunch-card__btn--primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .prelaunch-card__btn--primary:hover {
+            background: var(--gold-2);
+            transform: translateY(-2px);
+        }
+
+        .prelaunch-card__btn--secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+
+        .prelaunch-card__btn--secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Social Proof Section */
+        .prelaunch-social-proof {
+            padding: var(--space-12) 0;
+            background: var(--ivory);
+        }
+
+        .proof-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-8);
+            margin-top: var(--space-8);
+        }
+
+        .proof-stat-item {
+            text-align: center;
+            padding: var(--space-4);
+        }
+
+        .proof-stat-number {
+            font-family: var(--font-serif);
+            font-size: var(--text-5xl);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-2);
+        }
+
+        .proof-stat-label {
+            font-family: var(--font-sans);
+            font-size: var(--text-base);
+            color: var(--grey-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Enhanced Notify Form */
+        .notify-section {
+            padding: var(--space-12) 0;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notify-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(197, 167, 103, 0.05) 0%, transparent 50%);
+            opacity: 0.3;
+        }
+
+        .notify-form-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .notify-form {
+            display: flex;
+            gap: var(--space-3);
+            max-width: 600px;
+            margin: var(--space-8) auto 0;
+            background: rgba(255, 255, 255, 0.05);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .notify-form input[type="email"] {
+            flex: 1;
+            padding: var(--space-4) var(--space-5);
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            font-family: var(--font-sans);
+            font-size: var(--text-base);
+            color: var(--grey-dark);
+            transition: all 0.3s ease;
+        }
+
+        .notify-form input::placeholder {
+            color: var(--grey-medium);
+        }
+
+        .notify-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+
+        .notify-form button {
+            white-space: nowrap;
+        }
+
+        .privacy-note {
+            font-size: var(--text-sm);
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: var(--space-4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+        }
+
+        .privacy-note i {
+            color: var(--gold);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: var(--space-12) 0;
+            background: var(--white);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: var(--space-8) auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .faq-item {
+            background: var(--ivory);
+            border: 1px solid var(--grey-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.open {
+            border-color: var(--gold);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+            background: var(--white);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: var(--space-5) var(--space-6);
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-sans);
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--grey-dark);
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question i {
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-inner {
+            padding: 0 var(--space-6) var(--space-5);
+            font-size: var(--text-base);
+            color: var(--grey-medium);
+            line-height: 1.8;
+        }
+
+        /* Enhanced CTA Section */
+        .cta-section {
+            position: relative;
+            padding: var(--space-16) 0;
+            background: linear-gradient(135deg, var(--black) 0%, var(--grey-dark) 100%);
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(197, 167, 103, 0.1) 0%, transparent 50%);
+            opacity: 0.5;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: var(--text-5xl);
+            color: var(--gold);
+            margin-bottom: var(--space-4);
+        }
+
+        .cta-content p {
+            font-size: var(--text-xl);
+            color: var(--grey-light);
+            margin-bottom: var(--space-8);
+            line-height: 1.7;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: var(--space-5);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Form Focus Styles */
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--gold) !important;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .prelaunch-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .prelaunch-card__image {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .prelaunch-hero {
+                min-height: 70vh;
+                padding: calc(var(--space-10) + 70px) 0 var(--space-8);
+            }
+
+            .prelaunch-hero-container {
+                padding: var(--space-6);
+                margin: 0 var(--space-4);
+            }
+
+            .prelaunch-hero h1 {
+                font-size: clamp(1.8rem, 4vw, 2.5rem);
+            }
+
+            .prelaunch-hero p {
+                font-size: var(--text-base);
+            }
+
+            .prelaunch-hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .prelaunch-hero-actions .btn-premium,
+            .prelaunch-hero-actions .btn-outline-premium {
+                width: 100%;
+                justify-content: center;
+                padding: var(--space-4) var(--space-6);
+                min-height: 48px;
+                /* Touch target optimization */
+            }
+
+            .prelaunch-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-6);
+            }
+
+            .prelaunch-card__actions {
+                flex-direction: column;
+            }
+
+            .prelaunch-card__actions .prelaunch-card__btn {
+                width: 100%;
+                min-height: 44px;
+                /* Touch target optimization */
+                padding: var(--space-3) var(--space-4);
+            }
+
+            .notify-form {
+                flex-direction: column;
+                padding: var(--space-3);
+            }
+
+            .notify-form input[type="email"] {
+                width: 100%;
+            }
+
+            .notify-form button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .proof-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-4);
+            }
+
+            .cta-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cta-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .faq-question {
+                font-size: var(--text-base);
+                padding: var(--space-4) var(--space-5);
+                min-height: 60px;
+                /* Better touch target */
+            }
+
+            .section-header {
+                padding: 0 var(--space-4);
+            }
+
+            /* Enquiry Grid Responsive */
+            .enquiry-grid {
+                grid-template-columns: 1fr !important;
+                gap: var(--space-6) !important;
+            }
+
+            .enquiry-info {
+                text-align: center;
+            }
+
+            .enquiry-info ul {
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .prelaunch-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .prelaunch-hero-container {
+                padding: var(--space-5);
+            }
+
+            .proof-stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .prelaunch-card__highlights {
+                flex-direction: column;
+            }
+
+            .prelaunch-card__highlight {
+                width: 100%;
+            }
+
+            .prelaunch-card__image {
+                height: 240px;
+            }
+
+            .section-title {
+                font-size: var(--text-3xl);
+            }
+
+            .section-description {
+                font-size: var(--text-base);
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .prelaunch-card:hover {
+                transform: none;
+            }
+
+            .prelaunch-card__image img {
+                transform: none;
+            }
+
+            .btn-premium:hover,
+            .btn-outline-premium:hover {
+                transform: none;
+            }
+
+            /* Increase touch targets on mobile */
+            button,
+            a.btn,
+            .prelaunch-card__btn {
+                min-height: 48px;
+                min-width: 48px;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .prelaunch-hero::before {
+                animation: none;
+            }
+
+            .prelaunch-badge {
+                animation: none;
+            }
+
+            .prelaunch-scroll-indicator {
+                animation: none;
+            }
+
+            .prelaunch-card,
+            .prelaunch-card__image,
+            .prelaunch-card__image img {
+                transition: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/popup-form.css">
+</head>
+
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">FINDING HOME</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                
+                <li><a href="residential.html" class="nav-link">Residential</a></li>
+                <li><a href="commercial.html" class="nav-link">Commercial</a></li>
+                <li><a href="pre-launch.html" class="nav-link active">Pre-Launch</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="tel:+919899011033" class="btn btn-phone btn-small">Schedule Viewing</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle"
+                aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="prelaunch-hero">
+        <img src="images/hero_luxury_building_1769366511537.png" alt="Pre-Launch Opportunities"
+            class="prelaunch-hero-bg">
+        <div class="prelaunch-hero-overlay"></div>
+        <div class="prelaunch-hero-container">
+            <span class="prelaunch-badge">Early Access</span>
+            <h1>Pre-Launch<br><span>Opportunities</span></h1>
+            <p>Get exclusive early access to upcoming premium developments before they hit the market. Limited units at
+                introductory pricing with maximum appreciation potential.</p>
+            <div class="prelaunch-hero-actions">
+                <a href="#projects" class="btn btn-primary btn-large">View Projects</a>
+                <a href="tel:+919899011033" class="btn btn-phone btn-large">Call +91 98990 11033</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="prelaunch-benefits">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label"><i class="fas fa-star"></i> Why Pre-Launch?</span>
+                <h2 class="section-title">Exclusive Advantages</h2>
+                <p class="section-description">Investing in pre-launch properties offers unique benefits that maximize
+                    your returns</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="benefit-title">Higher Appreciation</h3>
+                    <p class="benefit-description">Early investors typically see 20-30% appreciation by the time of
+                        official launch</p>
+                </div>
+
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3 class="benefit-title">Best Pricing</h3>
+                    <p class="benefit-description">Get units at the lowest possible prices before rates increase with
+                        construction progress</p>
+                </div>
+
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="benefit-title">Priority Selection</h3>
+                    <p class="benefit-description">Choose from the best available units, floors, and orientations before
+                        general availability</p>
+                </div>
+
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">
+                        <i class="fas fa-percent"></i>
+                    </div>
+                    <h3 class="benefit-title">Flexible Payment Plans</h3>
+                    <p class="benefit-description">Benefit from attractive payment schedules and easy installment
+                        options during pre-launch</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRE-LAUNCH PROJECTS -->
+    <section class="prelaunch-projects" id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label"><i class="fas fa-fire"></i> Available Now</span>
+                <h2 class="section-title">Pre-Launch Opportunities</h2>
+                <p class="section-description">Handpicked developments offering early-bird pricing and priority unit
+                    selection</p>
+            </div>
+
+            <div class="prelaunch-grid">
+
+                <!-- Max 105 Card -->
+                <a href="project-max-105.html" class="prelaunch-card reveal">
+                    <div class="prelaunch-card__image">
+                        <img src="images/hero_luxury_building_1769366511537.png" alt="Max 105 Sector 105 Noida"
+                            loading="lazy" decoding="async">
+                        <span class="prelaunch-card__badge">Pre-Launch</span>
+                    </div>
+                    <div class="prelaunch-card__content">
+                        <h3 class="prelaunch-card__title">Max 105</h3>
+                        <p class="prelaunch-card__location"><i class="fas fa-map-marker-alt"></i> Sector 105, Noida</p>
+                        <p class="prelaunch-card__tagline">Premium residences in one of Noida's most sought-after
+                            sectors with excellent connectivity and modern amenities.</p>
+                        <div class="prelaunch-card__highlights">
+                            <span class="prelaunch-card__highlight"><i class="fas fa-building"></i> Premium
+                                Residences</span>
+                            <span class="prelaunch-card__highlight"><i class="fas fa-road"></i> Noida Expressway
+                                Access</span>
+                            <span class="prelaunch-card__highlight"><i class="fas fa-certificate"></i> RERA
+                                Registered</span>
+                        </div>
+                        <div class="prelaunch-card__actions">
+                            <span class="prelaunch-card__btn prelaunch-card__btn--primary">
+                                <i class="fas fa-eye"></i> View Details
+                            </span>
+                            <span class="prelaunch-card__btn prelaunch-card__btn--secondary">
+                                <i class="fas fa-envelope"></i> Enquire Now
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Business Suites by Gaur Group Card -->
+                <a href="project-gaurs-studio-apartment.html" class="prelaunch-card reveal">
+                    <div class="prelaunch-card__image">
+                        <img src="images/project_exterior_01_1769366560416.png"
+                            alt="Business Suites by Gaur Group Sector 22A" loading="lazy" decoding="async">
+                        <span class="prelaunch-card__badge">Pre-Launch</span>
+                    </div>
+                    <div class="prelaunch-card__content">
+                        <h3 class="prelaunch-card__title">Business Suites by Gaur Group</h3>
+                        <p class="prelaunch-card__location"><i class="fas fa-map-marker-alt"></i> Sector 22A, Yamuna
+                            Expressway</p>
+                        <p class="prelaunch-card__tagline">Premium commercial suites by the trusted Gaur Group,
+                            strategically located near the upcoming Jewar International Airport.</p>
+                        <div class="prelaunch-card__highlights">
+                            <span class="prelaunch-card__highlight"><i class="fas fa-briefcase"></i> Commercial
+                                Suites</span>
+                            <span class="prelaunch-card__highlight"><i class="fas fa-plane"></i> Near Jewar
+                                Airport</span>
+                            <span class="prelaunch-card__highlight"><i class="fas fa-chart-line"></i> High ROI</span>
+                        </div>
+                        <div class="prelaunch-card__actions">
+                            <span class="prelaunch-card__btn prelaunch-card__btn--primary">
+                                <i class="fas fa-eye"></i> View Details
+                            </span>
+                            <span class="prelaunch-card__btn prelaunch-card__btn--secondary">
+                                <i class="fas fa-envelope"></i> Enquire Now
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF SECTION -->
+    <section class="prelaunch-social-proof">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label"><i class="fas fa-award"></i> Success Stories</span>
+                <h2 class="section-title">Trusted by Investors</h2>
+                <p class="section-description">Our pre-launch projects have delivered exceptional returns for early
+                    investors</p>
+            </div>
+
+            <div class="proof-stats-grid">
+                <div class="proof-stat-item reveal">
+                    <div class="proof-stat-number" data-target="500">500+</div>
+                    <div class="proof-stat-label">Happy Investors</div>
+                </div>
+                <div class="proof-stat-item reveal">
+                    <div class="proof-stat-number" data-target="95">95%</div>
+                    <div class="proof-stat-label">Success Rate</div>
+                </div>
+                <div class="proof-stat-item reveal">
+                    <div class="proof-stat-number" data-target="250">₹250 Cr+</div>
+                    <div class="proof-stat-label">Value Created</div>
+                </div>
+                <div class="proof-stat-item reveal">
+                    <div class="proof-stat-number" data-target="15">15+</div>
+                    <div class="proof-stat-label">Successful Launches</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTIFY ME -->
+    <section class="notify-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label"><i class="fas fa-bell"></i> Stay Updated</span>
+                <h2 class="section-title" style="color: var(--white);">Get Notified About New Launches</h2>
+                <p class="section-description" style="color: rgba(255, 255, 255, 0.8);">Be the first to know when new
+                    pre-launch opportunities become available. Exclusive insights delivered to your inbox.</p>
+            </div>
+
+            <div class="notify-form-container reveal">
+                <form class="notify-form" id="notifyForm" action="/forms/enquiry.php" method="POST">
+                    <input type="hidden" name="project" value="Pre-Launch Notification">
+                    <input type="hidden" name="project_slug" value="pre-launch-notify">
+                    <input type="email" name="email" placeholder="Enter your email address" required
+                        aria-label="Email address for notifications">
+                    <button type="submit" class="btn-premium">
+                        <i class="fas fa-paper-plane"></i> Notify Me
+                    </button>
+                </form>
+                <p class="privacy-note">
+                    <i class="fas fa-shield-alt"></i>
+                    We respect your privacy. Your information is secure and unsubscribe anytime.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label"><i class="fas fa-question-circle"></i> Common Questions</span>
+                <h2 class="section-title">FAQs About Pre-Launch</h2>
+                <p class="section-description">Get answers to frequently asked questions about pre-launch investments
+                </p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What are the benefits of investing in pre-launch properties?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Pre-launch investments offer significant advantages including lower entry prices (typically
+                            15-25% below market rates), priority unit selection, flexible payment plans, and higher
+                            appreciation potential. Early investors often see substantial returns by the time the
+                            project receives all approvals and launches publicly.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Are pre-launch projects safe to invest in?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Yes, when you invest with reputable developers like Max Estates and Gaur Group through
+                            Finding Home. All our pre-launch projects are RERA registered, have necessary approvals in
+                            place, and come with transparent documentation. We conduct thorough due diligence before
+                            presenting any opportunity.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What is the typical payment schedule for pre-launch bookings?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Pre-launch payment plans are typically more flexible than regular launch plans. Most
+                            developers offer a booking amount (10-20%), followed by installments during construction
+                            milestones. Some projects also offer subvention schemes or construction-linked payment plans
+                            to ease cash flow.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Can I get a home loan for pre-launch properties?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Yes, most major banks and HDFC provide loans for pre-launch properties from approved
+                            developers. The loan typically gets disbursed in stages as construction progresses. We can
+                            connect you with our partner banks who offer preferential rates for our clients.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How do I book a unit in a pre-launch project?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Simply click on "Enquire Now" or "View Details" on any project card, fill out the enquiry
+                            form, or call us directly at +91 98990 11033. Our luxury property experts will guide you
+                            through the entire process, from unit selection to documentation and booking confirmation.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENQUIRY FORM SECTION -->
+    <section class="landing-enquiry-section"
+        style="padding: var(--space-12) 0; background: linear-gradient(135deg, var(--grey-dark) 0%, var(--black) 100%);">
+        <div class="container">
+            <div class="enquiry-grid"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-10); align-items: start;">
+                <div class="enquiry-info reveal">
+                    <h2 style="color: var(--gold); font-size: var(--text-4xl); margin-bottom: var(--space-5);">Get
+                        Pre-Launch Details</h2>
+                    <p
+                        style="color: var(--grey-light); font-size: var(--text-lg); line-height: 1.8; margin-bottom: var(--space-6);">
+                        Interested in our pre-launch opportunities? Fill out the form and our luxury property experts
+                        will contact you with exclusive details, pricing, and unit availability.
+                    </p>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: var(--space-4);">
+                        <li
+                            style="display: flex; align-items: center; gap: var(--space-3); color: var(--grey-light); font-size: var(--text-base);">
+                            <i class="fas fa-check-circle" style="color: var(--gold);"></i>
+                            Exclusive pre-launch pricing details
+                        </li>
+                        <li
+                            style="display: flex; align-items: center; gap: var(--space-3); color: var(--grey-light); font-size: var(--text-base);">
+                            <i class="fas fa-check-circle" style="color: var(--gold);"></i>
+                            Floor plans and unit availability
+                        </li>
+                        <li
+                            style="display: flex; align-items: center; gap: var(--space-3); color: var(--grey-light); font-size: var(--text-base);">
+                            <i class="fas fa-check-circle" style="color: var(--gold);"></i>
+                            Payment plan options
+                        </li>
+                        <li
+                            style="display: flex; align-items: center; gap: var(--space-3); color: var(--grey-light); font-size: var(--text-base);">
+                            <i class="fas fa-check-circle" style="color: var(--gold);"></i>
+                            Site visit scheduling
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="enquiry-form-container reveal"
+                    style="background: var(--white); padding: var(--space-8); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl);">
+                    <h3 style="font-size: var(--text-2xl); margin-bottom: var(--space-5); color: var(--black);">Request
+                        Information</h3>
+
+                    <form id="prelaunch-enquiry-form" action="/forms/enquiry.php" method="POST">
+                        <input type="hidden" name="project" value="Pre-Launch Enquiry">
+                        <input type="hidden" name="project_slug" value="pre-launch-enquiry">
+                        <input type="text" name="website" style="display: none;" tabindex="-1" autocomplete="off">
+
+                        <div class="form-group" style="margin-bottom: var(--space-5);">
+                            <label class="form-label"
+                                style="display: block; font-size: var(--text-sm); font-weight: 600; color: var(--black); margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: 0.05em;">Full
+                                Name *</label>
+                            <input type="text" name="full_name" class="form-input"
+                                style="width: 100%; padding: var(--space-4); font-family: var(--font-sans); font-size: var(--text-base); color: var(--grey-dark); background-color: var(--white); border: 2px solid var(--grey-light); border-radius: var(--radius-sm); transition: all 0.3s ease;"
+                                placeholder="Enter your full name" required minlength="2" maxlength="100">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: var(--space-5);">
+                            <label class="form-label"
+                                style="display: block; font-size: var(--text-sm); font-weight: 600; color: var(--black); margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: 0.05em;">Phone
+                                Number *</label>
+                            <input type="tel" name="phone" class="form-input"
+                                style="width: 100%; padding: var(--space-4); font-family: var(--font-sans); font-size: var(--text-base); color: var(--grey-dark); background-color: var(--white); border: 2px solid var(--grey-light); border-radius: var(--radius-sm); transition: all 0.3s ease;"
+                                placeholder="Enter 10-digit mobile number" required pattern="[6-9][0-9]{9}"
+                                maxlength="10">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: var(--space-5);">
+                            <label class="form-label"
+                                style="display: block; font-size: var(--text-sm); font-weight: 600; color: var(--black); margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: 0.05em;">Email
+                                Address *</label>
+                            <input type="email" name="email" class="form-input"
+                                style="width: 100%; padding: var(--space-4); font-family: var(--font-sans); font-size: var(--text-base); color: var(--grey-dark); background-color: var(--white); border: 2px solid var(--grey-light); border-radius: var(--radius-sm); transition: all 0.3s ease;"
+                                placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: var(--space-5);">
+                            <label class="form-label"
+                                style="display: block; font-size: var(--text-sm); font-weight: 600; color: var(--black); margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: 0.05em;">Interested
+                                Project *</label>
+                            <select name="interested_project" class="form-select"
+                                style="width: 100%; padding: var(--space-4); font-family: var(--font-sans); font-size: var(--text-base); color: var(--grey-dark); background-color: var(--white); border: 2px solid var(--grey-light); border-radius: var(--radius-sm); transition: all 0.3s ease; cursor: pointer;"
+                                required>
+                                <option value="">-- Select Project --</option>
+                                <option value="Max 105">Max 105 - Sector 105, Noida</option>
+                                <option value="Business Suites Gaur">Business Suites by Gaur Group - Sector 22A</option>
+                                <option value="Both Projects">Both Projects</option>
+                                <option value="Other">Other Pre-Launch Opportunities</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: var(--space-5);">
+                            <label class="form-label"
+                                style="display: block; font-size: var(--text-sm); font-weight: 600; color: var(--black); margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: 0.05em;">Budget
+                                Range *</label>
+                            <select name="budget" class="form-select"
+                                style="width: 100%; padding: var(--space-4); font-family: var(--font-sans); font-size: var(--text-base); color: var(--grey-dark); background-color: var(--white); border: 2px solid var(--grey-light); border-radius: var(--radius-sm); transition: all 0.3s ease; cursor: pointer;"
+                                required>
+                                <option value="">-- Select Budget Range --</option>
+                                <option value="60L - 1 Cr">₹60L - ₹1 Cr</option>
+                                <option value="1 Cr - 3 Cr">₹1 Cr - ₹3 Cr</option>
+                                <option value="3 Cr - 5 Cr">₹3 Cr - ₹5 Cr</option>
+                                <option value="5 Cr - 10 Cr">₹5 Cr - ₹10 Cr</option>
+                                <option value="10 Cr+">₹10 Cr+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: var(--space-5);">
+                            <label class="form-label"
+                                style="display: block; font-size: var(--text-sm); font-weight: 600; color: var(--black); margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: 0.05em;">Message
+                                (Optional)</label>
+                            <textarea name="message" class="form-textarea"
+                                style="width: 100%; padding: var(--space-4); font-family: var(--font-sans); font-size: var(--text-base); color: var(--grey-dark); background-color: var(--white); border: 2px solid var(--grey-light); border-radius: var(--radius-sm); transition: all 0.3s ease; min-height: 100px; resize: vertical;"
+                                placeholder="Any specific requirements or questions..." maxlength="500"
+                                rows="3"></textarea>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-5);">
+                            <input type="checkbox" id="consent" name="consent" required
+                                style="margin-top: 4px; accent-color: var(--gold); width: 18px; height: 18px; flex-shrink: 0;">
+                            <label for="consent"
+                                style="font-size: var(--text-sm); color: var(--grey-medium); line-height: 1.5;">
+                                I agree to receive communications from Finding Home regarding pre-launch updates and
+                                property information. I understand my data will be handled as per the privacy policy.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-premium" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-paper-plane"></i> Submit Enquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section bg-black">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Explore Pre-Launch Opportunities?</h2>
+                <p>Our team has exclusive access to upcoming premium developments across Noida. Get personalized
+                    recommendations based on your investment goals.</p>
+                <div class="cta-actions">
+                    <a href="tel:+919899011033" class="btn-premium btn-large">
+                        <i class="fas fa-phone-alt"></i> Call +91 98990 11033
+                    </a>
+                    <a href="contact.html" class="btn-outline-premium btn-large">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Finding Home</h3>
+                    <p>Ultra-luxury real estate in Noida with white-glove concierge service. Your trusted partner for
+                        premium residences.</p>
+                    <p><strong>Owner:</strong> Jinendra Jain</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    
+                    <p><a href="residential.html">Residential</a></p>
+                    <p><a href="commercial.html">Commercial</a></p>
+                    <p><a href="pre-launch.html">Pre-Launch</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+919899011033">+91 98990 11033</a></p>
+                    <p><i class="fas fa-globe"></i> <a href="https://www.findinghome.in">www.findinghome.in</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Noida, Uttar Pradesh</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <p><a href="privacy-policy.html">Privacy Policy</a></p>
+                    <p><a href="terms.html">Terms & Conditions</a></p>
+                    <p><strong>RERA Registration:</strong> UPRERAAGT14297</p>
+
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/finding.home.in" target="_blank" class="social-link"
+                            aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/finding.home.in" target="_blank" class="social-link"
+                            aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/finding-home-in" target="_blank" class="social-link"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a
+                            href="https://www.youtube.com/@finding_home_in" target="_blank" class="social-link"
+                            aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/919899011033" class="social-link" aria-label="WhatsApp"><i
+                                class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Finding Home. All rights reserved. | Designed for ultra-luxury living</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+
+    <!-- FAQ Accordion Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // FAQ Accordion Functionality
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+
+                question.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('open');
+
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('open');
+                            otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                        }
+                    });
+
+                    // Toggle current item
+                    item.classList.toggle('open');
+                    const isExpanded = !isOpen;
+                    question.setAttribute('aria-expanded', isExpanded);
+                });
+            });
+
+            // Enhanced scroll effect for hero
+            const heroSection = document.querySelector('.prelaunch-hero');
+            if (heroSection) {
+                window.addEventListener('scroll', () => {
+                    const scrolled = window.pageYOffset;
+                    if (scrolled < 600) {
+                        heroSection.style.backgroundPositionY = `${scrolled * 0.5}px`;
+                    }
+                });
+            }
+            // Handle Notify Form
+            const notifyForm = document.getElementById('notifyForm');
+            if (notifyForm) {
+                notifyForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const btn = this.querySelector('button[type="submit"]');
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+                    btn.disabled = true;
+
+                    fetch(this.action, {
+                        method: this.method,
+                        body: new FormData(this)
+                    }).then(() => {
+                        btn.innerHTML = '<i class="fas fa-check"></i> Thanks!';
+                        this.reset();
+                        setTimeout(() => {
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                        }, 3000);
+                    }).catch(() => {
+                        btn.innerHTML = 'Error, try again';
+                        setTimeout(() => {
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                        }, 3000);
+                    });
+                });
+            }
+
+            // Handle Pre-Launch Enquiry Form
+            const enquiryForm = document.getElementById('prelaunch-enquiry-form');
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const btn = this.querySelector('button[type="submit"]');
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+                    btn.disabled = true;
+
+                    fetch(this.action, {
+                        method: this.method,
+                        body: new FormData(this)
+                    }).then(() => {
+                        window.location.href = 'thank-you.html?source=prelaunch';
+                    }).catch(() => {
+                        alert('There was an error submitting your request. Please call us directly.');
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    });
+                });
+            }
+        });
+    </script>
+
+
+    <!-- POPUP CALLBACK FORM -->
+    <button class="popup-trigger-btn" id="popupTriggerBtn" aria-label="Request Callback">
+        <i class="fas fa-phone-alt"></i> Request Callback
+    </button>
+
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-card">
+            <button class="popup-close-btn" id="popupCloseBtn" aria-label="Close">&times;</button>
+
+            <div class="popup-header">
+                <h2>Request a Callback</h2>
+                <p>Fill out the form and our luxury property expert will contact you shortly</p>
+            </div>
+
+            <div id="popup-error-message" class="popup-error-message"></div>
+            <div id="popup-success-message" class="popup-success-message"></div>
+
+            <form id="popup-enquiry-form" class="popup-form-body" action="/forms/enquiry.php" method="POST">
+                <input type="hidden" name="form_source" value="popup">
+                <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off">
+
+                <div class="popup-form-group">
+                    <label for="popup_full_name">Full Name <span class="required-star">*</span></label>
+                    <input type="text" id="popup_full_name" name="full_name" placeholder="Enter your full name" required
+                        minlength="2" maxlength="100">
+                    <span class="field-error">Please enter your full name</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_phone">Phone Number <span class="required-star">*</span></label>
+                    <input type="tel" id="popup_phone" name="phone" placeholder="Enter 10-digit mobile number" required
+                        pattern="[6-9][0-9]{9}" maxlength="10">
+                    <span class="field-error">Enter a valid 10-digit mobile number</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_property_type">Property Type <span class="required-star">*</span></label>
+                    <select id="popup_property_type" name="property_type" required>
+                        <option value="">-- Select Property Type --</option>
+                        <option value="Shops">Shops</option>
+                        <option value="Studio">Studio</option>
+                        <option value="1 BHK">1 BHK Apartments</option>
+                        <option value="2 BHK">2 BHK Apartments</option>
+                        <option value="3 BHK">3 BHK Apartments</option>
+                        <option value="4 BHK">4 BHK Apartments</option>
+                        <option value="5 BHK">5 BHK Apartments</option>
+                        <option value="Penthouse">Penthouse</option>
+                        <option value="Villa">Villa</option>
+                    </select>
+                    <span class="field-error">Please select a property type</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_budget">Budget Range <span class="required-star">*</span></label>
+                    <select id="popup_budget" name="budget" required>
+                        <option value="">-- Select Budget Range --</option>
+                        <option value="60L - 1 Cr">&#x20B9;60L - &#x20B9;1 Cr</option>
+                        <option value="1 Cr - 5 Cr">&#x20B9;1 Cr - &#x20B9;5 Cr</option>
+                        <option value="5 Cr - 10 Cr">&#x20B9;5 Cr - &#x20B9;10 Cr</option>
+                        <option value="10 Cr - 20 Cr">&#x20B9;10 Cr - &#x20B9;20 Cr</option>
+                        <option value="20 Cr+">&#x20B9;20 Cr+</option>
+                    </select>
+                    <span class="field-error">Please select a budget range</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_call_time">Preferred Call Time <span class="required-star">*</span></label>
+                    <select id="popup_call_time" name="call_time" required>
+                        <option value="">-- Select Preferred Time --</option>
+                        <option value="10am - 12pm">10:00 AM - 12:00 PM</option>
+                        <option value="12pm - 4pm">12:00 PM - 4:00 PM</option>
+                        <option value="4pm - 7pm">4:00 PM - 7:00 PM</option>
+                        <option value="After 7pm">After 7:00 PM</option>
+                    </select>
+                    <span class="field-error">Please select a preferred call time</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_message">Message <span class="optional-label">(Optional)</span></label>
+                    <textarea id="popup_message" name="message" placeholder="Any specific requirements..."
+                        maxlength="500" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="popup-submit-btn" id="popup-submit-btn">Submit Enquiry</button>
+                <div class="popup-loading" id="popup-loading">Sending...</div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/popup-form.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | Finding Home</title>
+    <meta name="description"
+        content="Join the elite team at Finding Home. We are looking for exceptional talent to redefine luxury real estate in Noida.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .careers-hero {
+            padding: 180px 5% 100px;
+            background-color: var(--ivory);
+            text-align: center;
+        }
+
+        .careers-hero h1 {
+            font-family: var(--font-playfair);
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            color: var(--black);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .careers-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .positions-section {
+            padding: 100px 5%;
+            background-color: var(--white);
+        }
+
+        .positions-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .position-card {
+            border: 1px solid #eee;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .position-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--gold);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.4s ease;
+        }
+
+        .position-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .position-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .pos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pos-title {
+            font-family: var(--font-playfair);
+            font-size: 1.8rem;
+            color: var(--black);
+        }
+
+        .pos-type {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 15px;
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            border-radius: 20px;
+        }
+
+        .pos-desc {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .apply-confidential {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition-medium);
+        }
+
+        .apply-confidential:hover {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Finding Home</a>
+            <nav class="nav-links desktop-nav">
+
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="insights.html" class="nav-link">Insights</a>
+                <a href="contact.html" class="btn btn-primary nav-btn">Schedule Viewing</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="careers-hero">
+            <h1 class="animate-up">Join the Elite</h1>
+            <p class="animate-up delay-1">We are redefining luxury real estate advisory in Noida. Finding Home seeks
+                exceptional talent with a passion for excellence, deep market knowledge, and a commitment to white-glove
+                service.</p>
+        </section>
+
+        <section class="positions-section">
+            <div class="positions-container">
+
+                <div class="position-card animate-up">
+                    <div class="pos-header">
+                        <h2 class="pos-title">Senior Luxury Property Advisor</h2>
+                        <span class="pos-type">Full Time • Noida</span>
+                    </div>
+                    <p class="pos-desc">We are seeking a seasoned advisor with an established network of HNWIs to
+                        spearhead sales for upcoming ultra-luxury projects. The ideal candidate will have 7+ years of
+                        premium real estate experience and a flawless track record.</p>
+                    <a href="mailto:careers@findinghome.in?subject=Application: Senior Luxury Property Advisor"
+                        class="apply-confidential">
+                        <i class="fas fa-lock"></i> Apply Privately
+                    </a>
+                </div>
+
+                <div class="position-card animate-up delay-1">
+                    <div class="pos-header">
+                        <h2 class="pos-title">Client Relations Manager</h2>
+                        <span class="pos-type">Full Time • Noida</span>
+                    </div>
+                    <p class="pos-desc">Act as the central point of contact for our elite clientele, managing end-to-end
+                        site visits, post-sales support, and concierge services. A background in luxury hospitality or
+                        wealth management is highly preferred.</p>
+                    <a href="mailto:careers@findinghome.in?subject=Application: Client Relations Manager"
+                        class="apply-confidential">
+                        <i class="fas fa-lock"></i> Apply Privately
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2023 Finding Home. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+                <a href="sitemap.xml">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+/* ============================================
+   FINDING HOME - CONTACT PAGE STYLES
+   ============================================ */
+
+.contact-main-section {
+    padding: var(--space-12) 0;
+    background-color: var(--ivory);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-10);
+    align-items: start;
+}
+
+.contact-info-column h2 {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-4);
+    color: var(--black);
+}
+
+.intro-text {
+    font-size: var(--text-lg);
+    line-height: 1.8;
+    color: var(--grey-medium);
+    margin-bottom: var(--space-8);
+}
+
+.contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin-bottom: var(--space-8);
+}
+
+.contact-info-card {
+    display: flex;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    transition: all var(--duration-medium) var(--ease-standard);
+    border-left: 4px solid var(--gold);
+}
+
+.contact-info-card:hover {
+    box-shadow: var(--shadow-xl);
+    transform: translateX(5px);
+}
+
+.contact-icon {
+    font-size: var(--text-4xl);
+    color: var(--gold);
+    width: 60px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.contact-info-content h3 {
+    font-size: var(--text-xl);
+    color: var(--black);
+    margin-bottom: var(--space-2);
+}
+
+.contact-link {
+    display: block;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: var(--space-2);
+    text-decoration: none;
+}
+
+.contact-link:hover {
+    color: var(--gold-2);
+    text-decoration: underline;
+}
+
+.contact-info-content p {
+    font-size: var(--text-sm);
+    color: var(--grey-medium);
+    margin: 0;
+}
+
+.office-hours {
+    padding: var(--space-6);
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--gold-light);
+}
+
+.office-hours h3 {
+    font-size: var(--text-xl);
+    color: var(--black);
+    margin-bottom: var(--space-4);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.office-hours h3 i {
+    color: var(--gold);
+}
+
+.office-hours p {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2);
+}
+
+.form-container {
+    background-color: var(--white);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    border: 3px solid var(--gold);
+}
+
+.form-container h2 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-3);
+    color: var(--black);
+}
+
+.form-container>p {
+    font-size: var(--text-base);
+    color: var(--grey-medium);
+    margin-bottom: var(--space-6);
+}
+
+.form-note {
+    font-size: var(--text-sm);
+    color: var(--grey-medium);
+    text-align: center;
+    margin-top: var(--space-5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.form-note i {
+    color: var(--gold);
+}
+
+.map-section {
+    background-color: var(--grey-light);
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-placeholder {
+    text-align: center;
+    color: var(--grey-medium);
+}
+
+.map-placeholder i {
+    font-size: var(--text-8xl);
+    color: var(--gold);
+    margin-bottom: var(--space-4);
+}
+
+.map-placeholder h3 {
+    font-size: var(--text-3xl);
+    color: var(--grey-dark);
+    margin-bottom: var(--space-2);
+}
+
+.map-placeholder p {
+    font-size: var(--text-lg);
+}
+
+@media (max-width: 1024px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-info-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-icon {
+        width: 100%;
+    }
+
+    .form-container {
+        padding: var(--space-6);
+    }
+}

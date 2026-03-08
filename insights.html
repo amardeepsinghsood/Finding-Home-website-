@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights & News | Finding Home</title>
+    <meta name="description"
+        content="Stay updated with the latest in ultra-luxury real estate, market trends, and exclusive property insights in Noida.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .insights-hero {
+            padding: 180px 5% 100px;
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .insights-hero h1 {
+            color: var(--gold);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .insights-hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .insights-grid {
+            padding: 100px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            background-color: var(--ivory);
+        }
+
+        .article-card {
+            background: var(--white);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition-medium);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+            border-color: var(--gold);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 250px;
+            background-color: #333;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .article-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-date {
+            font-family: var(--font-inter);
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .article-title {
+            font-family: var(--font-playfair);
+            font-size: 1.5rem;
+            color: var(--black);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .article-excerpt {
+            color: #555;
+            margin-bottom: 25px;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: var(--black);
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-fast);
+        }
+
+        .read-more:hover {
+            color: var(--gold);
+        }
+
+        .read-more i {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Placeholder (To be handled by main JS/HTML includes if applicable, just hardcoding for now) -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Finding Home</a>
+            <nav class="nav-links desktop-nav">
+
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="insights.html" class="nav-link active">Insights</a>
+                <a href="contact.html" class="btn btn-primary nav-btn">Schedule Viewing</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="insights-hero">
+            <h1 class="animate-up">Market Insights & News</h1>
+            <p class="animate-up delay-1">Expert perspectives on Noida's ultra-luxury real estate market, investment
+                trends, and exclusive new launches.</p>
+        </section>
+
+        <section class="insights-grid">
+            <!-- Article 1 -->
+            <article class="article-card animate-up">
+                <div class="article-image"
+                    style="background-image: url('images/hero_luxury_building_1769366511537.png');"></div>
+                <div class="article-content">
+                    <div class="article-date">October 15, 2023</div>
+                    <h2 class="article-title">The Rise of Ultra-Luxury Living in Noida Expressway</h2>
+                    <p class="article-excerpt">Analyzing the surge in demand for premium residences along the Noida
+                        Expressway and what it means for high-net-worth investors.</p>
+                    <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="article-card animate-up delay-1">
+                <div class="article-image"
+                    style="background-image: url('images/luxury_interior_01_1769366534414.png');"></div>
+                <div class="article-content">
+                    <div class="article-date">September 28, 2023</div>
+                    <h2 class="article-title">Redefining Bespoke Interiors: The New Standard</h2>
+                    <p class="article-excerpt">How top-tier developers are collaborating with global design houses to
+                        deliver unmatched interior finishes and bespoke experiences.</p>
+                    <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="article-card animate-up delay-2">
+                <div class="article-image"
+                    style="background-image: url('images/project_exterior_01_1769366560416.png');"></div>
+                <div class="article-content">
+                    <div class="article-date">September 10, 2023</div>
+                    <h2 class="article-title">Investment Guide: Navigating Sector 150</h2>
+                    <p class="article-excerpt">A comprehensive look at why Sector 150 has become the premier destination
+                        for luxury real estate investments in the NCR region.</p>
+                    <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <h2 class="footer-logo">Finding Home</h2>
+                    <p class="footer-tagline">Curating Noida's most exclusive <br>ultra-luxury residences.</p>
+                </div>
+                <!-- Other footer content identical to index -->
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Finding Home. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+                <a href="sitemap.xml">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

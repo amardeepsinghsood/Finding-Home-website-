@@ -1,0 +1,626 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Detail | Finding Home</title>
+    <meta name="description"
+        content="Explore ultra-luxury project details including amenities, floor plans, virtual tours, and connectivity.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        /* Project Hero Parallax */
+        .project-hero {
+            position: relative;
+            height: 90vh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            padding: 5%;
+            overflow: hidden;
+            background-color: var(--black);
+        }
+
+        .project-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            /* Extra height for parallax */
+            background-image: url('images/project_exterior_01_1769366560416.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.7;
+            /* Parallax applied via JS or fixed depending on support */
+        }
+
+        .project-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(212, 175, 55, 0.1) 100%);
+        }
+
+        .project-hero-content {
+            position: relative;
+            z-index: 10;
+            color: var(--white);
+            max-width: 800px;
+            padding-bottom: 40px;
+        }
+
+        .project-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            background-color: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-family: var(--font-playfair);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-location {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-stripe {
+            display: flex;
+            gap: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 500;
+            font-family: var(--font-playfair);
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ccc;
+        }
+
+        /* Nav Tab */
+        .project-nav {
+            position: sticky;
+            top: 80px;
+            /* Below header */
+            background: var(--white);
+            z-index: 90;
+            border-bottom: 1px solid #eee;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            display: flex;
+            justify-content: center;
+            padding: 0 5%;
+            overflow-x: auto;
+        }
+
+        .p-nav-link {
+            padding: 20px 20px;
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .p-nav-link:hover,
+        .p-nav-link.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        /* Content Sections */
+        .p-section {
+            padding: 100px 5%;
+            background: var(--ivory);
+        }
+
+        .p-section:nth-child(even) {
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-family: var(--font-playfair);
+            color: var(--black);
+        }
+
+        /* Elevator Pitch */
+        .pitch-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pitch-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .pitch-image {
+            width: 100%;
+            height: 500px;
+            background-color: #ddd;
+            background-image: url('images/luxury_interior_01_1769366534414.png');
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+        }
+
+        /* Amenities Grid */
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .amenity-card {
+            background: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: var(--transition-medium);
+        }
+
+        .amenity-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .amenity-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .amenity-card h3 {
+            font-size: 1rem;
+            color: var(--black);
+            font-weight: 500;
+        }
+
+        /* Floor Plans */
+        .floor-plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .fp-card {
+            background: var(--white);
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: var(--transition-medium);
+        }
+
+        .fp-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .fp-image {
+            height: 250px;
+            background-color: #fafafa;
+            background-image: url('images/floor_plan_luxury_1769367007101.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .fp-details {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .fp-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .fp-meta {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Connectivity & Map */
+        .map-section {
+            background: var(--black);
+            color: var(--white);
+            padding: 100px 5%;
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            background-color: #333;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .connectivity-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .connectivity-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .conn-place {
+            font-size: 1.1rem;
+            color: #ddd;
+        }
+
+        .conn-time {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        /* Fixed CTA */
+        .sticky-cta-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+            border-top: 1px solid var(--gold);
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sticky-cta-bar.visible {
+            transform: translateY(0);
+        }
+
+        .sc-price {
+            font-family: var(--font-playfair);
+            font-size: 1.2rem;
+            color: var(--black);
+        }
+
+        .sc-price span {
+            font-size: 0.8rem;
+            color: #777;
+            font-family: var(--font-inter);
+            text-transform: uppercase;
+        }
+
+        .sc-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        @media(max-width: 900px) {
+
+            .pitch-grid,
+            .map-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sc-buttons {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .sc-price {
+                display: none;
+            }
+
+            .sticky-cta-bar {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Finding Home</a>
+            <nav class="nav-links desktop-nav">
+
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="contact.html" class="btn btn-primary nav-btn">Schedule Viewing</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section with Parallax -->
+        <section class="project-hero">
+            <div class="project-hero-bg parallax-bg"></div>
+            <div class="project-hero-overlay"></div>
+            <div class="project-hero-content animate-up">
+                <span class="project-badge">Just Launched</span>
+                <h1 class="project-title">The Grand Reserve</h1>
+                <div class="project-location"><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Sector
+                    150, Noida Expressway</div>
+
+                <div class="stats-stripe animate-up delay-1">
+                    <div class="stat-item">
+                        <span class="stat-value">₹ 5.5 Cr*</span>
+                        <span class="stat-label">Starting Price</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">4 & 5 BHK</span>
+                        <span class="stat-label">Typology</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">Dec 2026</span>
+                        <span class="stat-label">Possession</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sticky Navigation Tab -->
+        <nav class="project-nav">
+            <a href="#overview" class="p-nav-link active">Overview</a>
+            <a href="#amenities" class="p-nav-link">Amenities</a>
+            <a href="#floorplans" class="p-nav-link">Floor Plans</a>
+            <a href="#location" class="p-nav-link">Location</a>
+        </nav>
+
+        <!-- Elevator Pitch / Overview -->
+        <section id="overview" class="p-section">
+            <div class="pitch-grid">
+                <div class="pitch-text animate-up">
+                    <h2 style="font-family: var(--font-playfair); font-size: 2.5rem; margin-bottom: 20px;">An
+                        Architectural Masterpiece</h2>
+                    <p>Designed for the discerning few, The Grand Reserve offers an unparalleled lifestyle in Noida's
+                        most sought-after destination. With sweeping views of the 40-acre Shaheed Bhagat Singh Park,
+                        these ultra-luxury residences are a sanctuary of space, light, and bespoke design.</p>
+                    <p>Experience triple-height lobbies, private elevators, and VRV air-conditioning as standard. The
+                        low-density development ensures maximum privacy and exclusivity for our residents.</p>
+                    <a href="images/brochure-placeholder.pdf" class="btn btn-outline" download
+                        style="margin-top: 20px;">Download Brochure</a>
+                </div>
+                <div class="pitch-image animate-up delay-1"></div>
+            </div>
+        </section>
+
+        <!-- Amenities Grid -->
+        <section id="amenities" class="p-section" style="background: var(--white);">
+            <div class="section-header">
+                <h2>Bespoke Amenities</h2>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-card animate-up">
+                    <i class="fas fa-swimming-pool"></i>
+                    <h3>Infinity Temperature-Controlled Pool</h3>
+                </div>
+                <div class="amenity-card animate-up delay-1">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>State-of-the-Art Gymnasium</h3>
+                </div>
+                <div class="amenity-card animate-up delay-2">
+                    <i class="fas fa-spa"></i>
+                    <h3>Luxury Spa & Salon</h3>
+                </div>
+                <div class="amenity-card animate-up">
+                    <i class="fas fa-concierge-bell"></i>
+                    <h3>24/7 Concierge Service</h3>
+                </div>
+                <div class="amenity-card animate-up delay-1">
+                    <i class="fas fa-glass-martini-alt"></i>
+                    <h3>Private Cigar Lounge</h3>
+                </div>
+                <div class="amenity-card animate-up delay-2">
+                    <i class="fas fa-film"></i>
+                    <h3>Mini Theatre</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Floor Plans -->
+        <section id="floorplans" class="p-section">
+            <div class="section-header">
+                <h2>Interactive Floor Plans</h2>
+            </div>
+            <div class="floor-plans-grid">
+                <div class="fp-card animate-up" onclick="alert('Floor plan modal opening...')">
+                    <div class="fp-image"></div>
+                    <div class="fp-details">
+                        <h3 class="fp-title">4 BHK + Servant</h3>
+                        <div class="fp-meta">3,850 Sq.Ft.</div>
+                    </div>
+                </div>
+                <div class="fp-card animate-up delay-1" onclick="alert('Floor plan modal opening...')">
+                    <div class="fp-image"></div>
+                    <div class="fp-details">
+                        <h3 class="fp-title">5 BHK Duplex + Servant</h3>
+                        <div class="fp-meta">5,200 Sq.Ft.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Connectivity -->
+        <section id="location" class="map-section">
+            <div class="section-header">
+                <h2 style="color:var(--white);">Prime Connectivity</h2>
+            </div>
+            <div class="map-grid">
+                <div class="connectivity-info animate-up">
+                    <ul class="connectivity-list">
+                        <li>
+                            <span class="conn-place">Noida-Greater Noida Expressway</span>
+                            <span class="conn-time">2 Mins</span>
+                        </li>
+                        <li>
+                            <span class="conn-place">Sector 148 Metro Station</span>
+                            <span class="conn-time">5 Mins</span>
+                        </li>
+                        <li>
+                            <span class="conn-place">Upcoming Jewar Airport</span>
+                            <span class="conn-time">40 Mins</span>
+                        </li>
+                        <li>
+                            <span class="conn-place">Delhi (DND Flyway)</span>
+                            <span class="conn-time">25 Mins</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="map-container animate-up delay-1">
+                    <!-- Placeholder map -->
+                    <div style="color: #666; font-family: var(--font-inter);"><i class="fas fa-map"
+                            style="font-size: 3rem; margin-bottom: 10px; color:var(--gold);"></i><br>Interactive Map
+                        Placeholder</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky CTA Bar -->
+    <div class="sticky-cta-bar" id="stickyCta">
+        <div class="sc-price">
+            ₹ 5.5 Cr* <br><span>Starting Price</span>
+        </div>
+        <div class="sc-buttons">
+            <a href="tel:+919899011033" class="btn btn-outline"><i class="fas fa-phone"></i> Call Now</a>
+            <a href="contact.html" class="btn btn-primary">Schedule Private Viewing</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <!-- Footer content... -->
+        <div class="footer-bottom">
+            <p>&copy; 2023 Finding Home. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+                <a href="sitemap.xml">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Parallax effect for hero background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const bg = document.querySelector('.parallax-bg');
+            if (bg && scrolled < 800) {
+                bg.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+
+            // Show sticky CTA bar after scrolling past hero
+            const stickyCta = document.getElementById('stickyCta');
+            if (scrolled > 600) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+
+            // Update active nav link based on scroll
+            const sections = document.querySelectorAll('.p-section, .map-section');
+            const navLinks = document.querySelectorAll('.p-nav-link');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

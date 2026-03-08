@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contact Finding Home for ultra-luxury residences in Noida. Call Jinendra Jain at +91 98990 11033 or schedule a private viewing online.">
+
+    <title>Contact Us | Finding Home - Ultra Luxury Residences in Noida</title>
+
+    <link rel="canonical" href="https://www.findinghome.in/contact">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/popup-form.css">
+</head>
+
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">FINDING HOME</a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                
+                <li><a href="residential.html" class="nav-link">Residential</a></li>
+                <li><a href="commercial.html" class="nav-link">Commercial</a></li>
+                <li><a href="pre-launch.html" class="nav-link">Pre-Launch</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                <li><a href="tel:+919899011033" class="btn btn-phone btn-small">Schedule Viewing</a></li>
+            </ul>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Get In Touch</h1>
+            <p class="page-subtitle">Schedule your private viewing today</p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-main-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-info-column reveal">
+                    <h2>Let's Connect</h2>
+                    <p class="intro-text">Experience ultra-luxury living firsthand. Our team provides personalized,
+                        white-glove service for every client.</p>
+
+                    <div class="contact-cards">
+                        <div class="contact-info-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-info-content">
+                                <h3>Call Us</h3>
+                                <a href="tel:+919899011033" class="contact-link">+91 98990 11033</a>
+                                <p>Available 9 AM - 9 PM, 7 days a week</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-info-content">
+                                <h3>WhatsApp</h3>
+                                <a href="https://wa.me/919899011033" class="contact-link">Chat with us</a>
+                                <p>Quick responses to your queries</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="contact-info-content">
+                                <h3>Website</h3>
+                                <a href="https://www.findinghome.in" class="contact-link">www.findinghome.in</a>
+                                <p>Explore all our projects online</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="contact-info-content">
+                                <h3>Owner & Director</h3>
+                                <p class="contact-link" style="color: var(--gold);">Jinendra Jain</p>
+                                <p>Your trusted real estate partner</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="office-hours">
+                        <h3><i class="fas fa-clock"></i> Office Hours</h3>
+                        <p><strong>Monday - Sunday:</strong> 9:00 AM - 9:00 PM</p>
+                        <p style="color: var(--gold); margin-top: var(--space-2);">Private viewings available by
+                            appointment 24/7</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-column reveal">
+                    <div class="form-container">
+                        <h2>Schedule Your Private Viewing</h2>
+                        <p>Fill out the form below and we'll get back to you within 2 hours</p>
+
+                        <form class="contact-form" id="contactForm" method="POST" action="/forms/enquiry.php">
+                            <input type="hidden" name="form_source" value="contact">
+                            <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off"
+                                style="position:absolute;left:-9999px;height:0;width:0;overflow:hidden;opacity:0;">
+
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name <span
+                                        style="color:#ef4444;">*</span></label>
+                                <input type="text" id="name" name="full_name" class="form-input"
+                                    placeholder="Enter your full name" required minlength="2" maxlength="100">
+                                <span class="form-error">Please enter your name</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number <span
+                                        style="color:#ef4444;">*</span></label>
+                                <input type="tel" id="phone" name="phone" class="form-input"
+                                    placeholder="Enter 10-digit mobile number" required pattern="[6-9][0-9]{9}"
+                                    maxlength="10">
+                                <span class="form-error">Please enter a valid 10-digit mobile number</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="property_type" class="form-label">Property Type <span
+                                        style="color:#ef4444;">*</span></label>
+                                <select id="property_type" name="property_type" class="form-select" required>
+                                    <option value="">-- Select Property Type --</option>
+                                    <option value="Shops">Shops</option>
+                                    <option value="Studio">Studio</option>
+                                    <option value="1 BHK">1 BHK Apartments</option>
+                                    <option value="2 BHK">2 BHK Apartments</option>
+                                    <option value="3 BHK">3 BHK Apartments</option>
+                                    <option value="4 BHK">4 BHK Apartments</option>
+                                    <option value="5 BHK">5 BHK Apartments</option>
+                                    <option value="Penthouse">Penthouse</option>
+                                    <option value="Villa">Villa</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="budget" class="form-label">Budget Range <span
+                                        style="color:#ef4444;">*</span></label>
+                                <select id="budget" name="budget" class="form-select" required>
+                                    <option value="">-- Select Budget Range --</option>
+                                    <option value="60L - 1 Cr">&#x20B9;60L - &#x20B9;1 Cr</option>
+                                    <option value="1 Cr - 5 Cr">&#x20B9;1 Cr - &#x20B9;5 Cr</option>
+                                    <option value="5 Cr - 10 Cr">&#x20B9;5 Cr - &#x20B9;10 Cr</option>
+                                    <option value="10 Cr - 20 Cr">&#x20B9;10 Cr - &#x20B9;20 Cr</option>
+                                    <option value="20 Cr+">&#x20B9;20 Cr+</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="call_time" class="form-label">Preferred Call Time <span
+                                        style="color:#ef4444;">*</span></label>
+                                <select id="call_time" name="call_time" class="form-select" required>
+                                    <option value="">-- Select Preferred Time --</option>
+                                    <option value="10am - 12pm">10:00 AM - 12:00 PM</option>
+                                    <option value="12pm - 4pm">12:00 PM - 4:00 PM</option>
+                                    <option value="4pm - 7pm">4:00 PM - 7:00 PM</option>
+                                    <option value="After 7pm">After 7:00 PM</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message <span
+                                        style="color:#666;">(Optional)</span></label>
+                                <textarea id="message" name="message" class="form-textarea"
+                                    placeholder="Any specific requirements..." maxlength="500" rows="3"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                                <i class="fas fa-calendar-check"></i> Submit Enquiry
+                            </button>
+
+                            <p class="form-note">
+                                <i class="fas fa-shield-alt"></i> Your information is confidential. We respect your
+                                privacy and will never share your details.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP SECTION (Placeholder) -->
+    <section class="map-section">
+        <div class="map-placeholder">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>Noida, Uttar Pradesh</h3>
+            <p>We serve premium locations across all sectors of Noida</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Finding Home</h3>
+                    <p>Ultra-luxury real estate in Noida with white-glove concierge service. Your trusted partner for
+                        premium residences.</p>
+                    <p><strong>Owner:</strong> Jinendra Jain</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    
+                    <p><a href="residential.html">Residential</a></p>
+                    <p><a href="commercial.html">Commercial</a></p>
+                    <p><a href="pre-launch.html">Pre-Launch</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+919899011033">+91 98990 11033</a></p>
+                    <p><i class="fas fa-globe"></i> <a href="https://www.findinghome.in">www.findinghome.in</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Noida, Uttar Pradesh</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <p><a href="privacy-policy.html">Privacy Policy</a></p>
+                    <p><a href="terms.html">Terms & Conditions</a></p>
+                    <p><strong>RERA Registration:</strong> UPRERAAGT14297</p>
+
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/finding.home.in" target="_blank" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/finding.home.in" target="_blank" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/finding-home-in" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="https://www.youtube.com/@finding_home_in" target="_blank" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/919899011033" class="social-link" aria-label="WhatsApp"><i
+                                class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Finding Home. All rights reserved. | Designed for ultra-luxury living</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal success-modal" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="success-icon">✓</div>
+            <h3 class="modal-title">Thank You!</h3>
+            <div class="modal-body">
+                <p>Your private viewing request has been received.</p>
+                <p><strong>We'll call you shortly at +91 98990 11033</strong></p>
+                <p style="margin-top: var(--space-4); color: var(--gold);">Looking forward to showing you your dream
+                    home!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/forms.js"></script>
+
+
+    <!-- POPUP CALLBACK FORM -->
+    <button class="popup-trigger-btn" id="popupTriggerBtn" aria-label="Request Callback">
+        <i class="fas fa-phone-alt"></i> Request Callback
+    </button>
+
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-card">
+            <button class="popup-close-btn" id="popupCloseBtn" aria-label="Close">&times;</button>
+
+            <div class="popup-header">
+                <h2>Request a Callback</h2>
+                <p>Fill out the form and our luxury property expert will contact you shortly</p>
+            </div>
+
+            <div id="popup-error-message" class="popup-error-message"></div>
+            <div id="popup-success-message" class="popup-success-message"></div>
+
+            <form id="popup-enquiry-form" class="popup-form-body" action="/forms/enquiry.php" method="POST">
+                <input type="hidden" name="form_source" value="popup">
+                <input type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off">
+
+                <div class="popup-form-group">
+                    <label for="popup_full_name">Full Name <span class="required-star">*</span></label>
+                    <input type="text" id="popup_full_name" name="full_name" placeholder="Enter your full name" required
+                        minlength="2" maxlength="100">
+                    <span class="field-error">Please enter your full name</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_phone">Phone Number <span class="required-star">*</span></label>
+                    <input type="tel" id="popup_phone" name="phone" placeholder="Enter 10-digit mobile number" required
+                        pattern="[6-9][0-9]{9}" maxlength="10">
+                    <span class="field-error">Enter a valid 10-digit mobile number</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_property_type">Property Type <span class="required-star">*</span></label>
+                    <select id="popup_property_type" name="property_type" required>
+                        <option value="">-- Select Property Type --</option>
+                        <option value="Shops">Shops</option>
+                        <option value="Studio">Studio</option>
+                        <option value="1 BHK">1 BHK Apartments</option>
+                        <option value="2 BHK">2 BHK Apartments</option>
+                        <option value="3 BHK">3 BHK Apartments</option>
+                        <option value="4 BHK">4 BHK Apartments</option>
+                        <option value="5 BHK">5 BHK Apartments</option>
+                        <option value="Penthouse">Penthouse</option>
+                        <option value="Villa">Villa</option>
+                    </select>
+                    <span class="field-error">Please select a property type</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_budget">Budget Range <span class="required-star">*</span></label>
+                    <select id="popup_budget" name="budget" required>
+                        <option value="">-- Select Budget Range --</option>
+                        <option value="60L - 1 Cr">&#x20B9;60L - &#x20B9;1 Cr</option>
+                        <option value="1 Cr - 5 Cr">&#x20B9;1 Cr - &#x20B9;5 Cr</option>
+                        <option value="5 Cr - 10 Cr">&#x20B9;5 Cr - &#x20B9;10 Cr</option>
+                        <option value="10 Cr - 20 Cr">&#x20B9;10 Cr - &#x20B9;20 Cr</option>
+                        <option value="20 Cr+">&#x20B9;20 Cr+</option>
+                    </select>
+                    <span class="field-error">Please select a budget range</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_call_time">Preferred Call Time <span class="required-star">*</span></label>
+                    <select id="popup_call_time" name="call_time" required>
+                        <option value="">-- Select Preferred Time --</option>
+                        <option value="10am - 12pm">10:00 AM - 12:00 PM</option>
+                        <option value="12pm - 4pm">12:00 PM - 4:00 PM</option>
+                        <option value="4pm - 7pm">4:00 PM - 7:00 PM</option>
+                        <option value="After 7pm">After 7:00 PM</option>
+                    </select>
+                    <span class="field-error">Please select a preferred call time</span>
+                </div>
+
+                <div class="popup-form-group">
+                    <label for="popup_message">Message <span class="optional-label">(Optional)</span></label>
+                    <textarea id="popup_message" name="message" placeholder="Any specific requirements..."
+                        maxlength="500" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="popup-submit-btn" id="popup-submit-btn">Submit Enquiry</button>
+                <div class="popup-loading" id="popup-loading">Sending...</div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/popup-form.js"></script>
+</body>
+
+</html>
+

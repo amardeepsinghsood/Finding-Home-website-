@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Finding Home</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .thankyou-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--black) 0%, var(--grey-dark) 100%);
+            text-align: center;
+            padding: var(--space-6);
+        }
+
+        .thankyou-card {
+            background: var(--white);
+            padding: var(--space-12) var(--space-10);
+            border-radius: var(--radius-lg);
+            max-width: 600px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .thankyou-icon {
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: var(--space-6);
+        }
+
+        .thankyou-card h1 {
+            font-size: var(--text-4xl);
+            color: var(--black);
+            margin-bottom: var(--space-4);
+        }
+
+        .thankyou-card .project-name {
+            color: var(--gold);
+            font-family: var(--font-serif);
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-6);
+        }
+
+        .thankyou-card p {
+            font-size: var(--text-lg);
+            color: var(--grey-medium);
+            margin-bottom: var(--space-6);
+            line-height: 1.7;
+        }
+
+        .thankyou-actions {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: var(--space-6);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="thankyou-page">
+        <div class="thankyou-card">
+            <div class="thankyou-icon"><i class="fas fa-check-circle"></i></div>
+            <h1>Thank You!</h1>
+            <div class="project-name" id="projectDisplay"></div>
+            <p>Your enquiry has been received. Our luxury property consultant will contact you within 2 hours to arrange
+                your private viewing.</p>
+            <p><strong>For immediate assistance:</strong><br>
+                <a href="tel:+919899011033" style="color: var(--gold); font-size: var(--text-xl);">+91 98990 11033</a>
+            </p>
+            <div class="thankyou-actions">
+                <a href="index.html" class="btn btn-primary">Back to Home</a>
+                <a href="residential.html" class="btn btn-secondary">Browse Projects</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const project = params.get('project');
+        const display = document.getElementById('projectDisplay');
+        if (project && display) {
+            display.textContent = project.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        }
+    </script>
+</body>
+
+</html>
