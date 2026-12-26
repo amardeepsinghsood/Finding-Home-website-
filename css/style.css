@@ -1515,3 +1515,7 @@ section[id] { scroll-margin-top: calc(var(--nav-height) + 1rem); }
   .filter-bar::-webkit-scrollbar { display: none; }
   .filter-chip, .filter-label { flex: 0 0 auto; }
 }
+
+/* Header with 7 items: keep each item on one line on smaller desktops */
+@media (min-width: 993px) { .nav-link { white-space: nowrap; } }
+@media (min-width: 993px) and (max-width: 1199px) { .nav-menu { gap: 0.95rem; } .nav-link { font-size: 0.84rem; } .header .btn-small { padding-inline: 0.9rem; } }
