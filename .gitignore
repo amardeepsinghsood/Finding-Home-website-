@@ -1,6 +1,9 @@
-node_modules/
-logs/
+# Customer enquiries written by forms/enquiry.php: never commit
+forms/submissions.log
+*.log
+# Server-only secrets
+forms/secrets.php
 .env
-
-# MacOS
+desktop.ini
 .DS_Store
+node_modules/

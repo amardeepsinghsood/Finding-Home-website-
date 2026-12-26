@@ -1,100 +1,82 @@
- .// ============================================
-// FINDING HOME - FORMS JAVASCRIPT
-// Form Validation, Submission, Success Modal
+// ============================================
+// FINDING HOME - FORMS JAVASCRIPT (REDIRECT FIX)
 // ============================================
 
 document.addEventListener('DOMContentLoaded', function () {
+    sanitizePhoneInputs();
 
-    // ========== FORM VALIDATION ==========
     const viewingForm = document.getElementById('viewingForm');
 
     if (viewingForm) {
-        // Real-time validation
         const formInputs = viewingForm.querySelectorAll('.form-input, .form-select, .form-textarea');
 
         formInputs.forEach(input => {
-            input.addEventListener('blur', () => {
-                validateField(input);
-            });
-
+            input.addEventListener('blur', () => validateField(input));
             input.addEventListener('input', () => {
-                // Remove error on input
                 const formGroup = input.closest('.form-group');
-                if (formGroup.classList.contains('error')) {
+                if (formGroup && formGroup.classList.contains('error')) {
                     formGroup.classList.remove('error');
                 }
             });
         });
 
-        // Form submission
         viewingForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            // Validate all fields
             let isValid = true;
             formInputs.forEach(input => {
-                if (!validateField(input)) {
-                    isValid = false;
-                }
+                if (!validateField(input)) isValid = false;
             });
+            if (!isValid) return;
 
-            if (!isValid) {
+            const captchaResponse = document.querySelector('[name="g-recaptcha-response"]');
+            if (!captchaResponse || !captchaResponse.value.trim()) {
+                alert('Please complete the reCAPTCHA verification first.');
                 return;
             }
 
-            // Get form data
-            const formData = {
-                name: document.getElementById('name').value,
-                phone: document.getElementById('phone').value,
-                email: document.getElementById('email').value,
-                project: document.getElementById('project').value,
-                message: document.getElementById('message').value,
-                timestamp: new Date().toISOString(),
-                source: 'Finding Home Website',
-                page: 'Homepage'
-            };
-
-            // Submit button
             const submitBtn = viewingForm.querySelector('button[type="submit"]');
-            const originalBtnText = submitBtn.textContent;
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
+            const originalText = submitBtn ? submitBtn.textContent : '';
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
 
             try {
-                // Simulate form submission (replace with your backend endpoint)
-                await submitFormData(formData);
+                const result = await submitViewingForm(viewingForm);
 
-                // Show success modal
-                window.openSuccessModal();
+                if (typeof grecaptcha !== 'undefined') {
+                    try { grecaptcha.reset(); } catch (err) {}
+                }
 
-                // Reset form
-                viewingForm.reset();
+                const projectSlug = getRedirectSlug(viewingForm);
+                const fromPage = getCurrentPageSlug();
 
-                // Optional: Send to email or CRM
-                console.log('Form submitted:', formData);
-
+                window.location.href = `/thank-you.html?project=${encodeURIComponent(projectSlug)}&from=${encodeURIComponent(fromPage)}`;
             } catch (error) {
-                console.error('Error submitting form:', error);
-                alert('Sorry, there was an error submitting your request. Please call us at +91 98990 11033');
+                console.error(error);
+                alert(error.message || 'Something went wrong. Please call +91 98990 11033');
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = originalBtnText;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
             }
         });
     }
 
-    // ========== FIELD VALIDATION FUNCTION ==========
     function validateField(input) {
         const formGroup = input.closest('.form-group');
+        if (!formGroup) return true;
+
         const value = input.value.trim();
 
-        // Required fields
         if (input.hasAttribute('required') && !value) {
             formGroup.classList.add('error');
             return false;
         }
 
-        // Email validation
         if (input.type === 'email' && value) {
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(value)) {
@@ -103,10 +85,9 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // Phone validation (Indian format)
         if (input.type === 'tel' && value) {
-            const phoneRegex = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,5}[)]?[-\s\.]?[0-9]{4,6}$/;
-            if (!phoneRegex.test(value.replace(/\s/g, ''))) {
+            const digits = value.replace(/\D/g, '');
+            if (digits.length !== 10) {
                 formGroup.classList.add('error');
                 return false;
             }
@@ -115,102 +96,92 @@ document.addEventListener('DOMContentLoaded', function () {
         formGroup.classList.remove('error');
         return true;
     }
-
-    // ========== FORM SUBMISSION FUNCTION ==========
-    async function submitFormData(data) {
-        // Simulate API call
-        return new Promise((resolve) => {
-            setTimeout(() => {
-                // Here you would normally send to your backend
-                // Example:
-                // fetch('/api/contact', {
-                //     method: 'POST',
-                //     headers: { 'Content-Type': 'application/json' },
-                //     body: JSON.stringify(data)
-                // })
-
-                // For now, just log and resolve
-                console.log('Submitting form data:', data);
-                resolve();
-            }, 1000);
-        });
-    }
-
-    // ========== PHONE NUMBER FORMATTING ==========
-    const phoneInput = document.getElementById('phone');
-
-    if (phoneInput) {
-        phoneInput.addEventListener('input', (e) => {
-            let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
-
-            // Auto-format Indian phone number
-            if (value.length > 0 && !value.startsWith('91')) {
-                // Don't auto-add +91, let user type freely
-            }
-
-            // Limit to 15 digits (international format)
-            if (value.length > 15) {
-                value = value.substring(0, 15);
-            }
-
-            // Format display (optional - commented out for flexibility)
-            // e.target.value = value;
-        });
-    }
-
-    // ========== AUTO-CLOSE SUCCESS MODAL ==========
-    window.addEventListener('load', () => {
-        // Auto-close modal after 10 seconds
-        const modal = document.getElementById('successModal');
-        if (modal && modal.classList.contains('active')) {
-            setTimeout(() => {
-                window.closeSuccessModal();
-            }, 10000);
-        }
-    });
-
 });
 
-// ========== GLOBAL FORM SUBMISSION HELPERS ==========
-// These can be called from other pages
+// ========== FORM SUBMISSION FUNCTION ==========
+async function submitViewingForm(form) {
+    const formData = new FormData(form);
+    formData.set('form_source', 'normal');
+    formData.set('page_name', getCurrentPageSlug());
+    formData.set('landing_page', window.location.pathname);
 
+    const response = await fetch('/forms/enquiry.php', {
+        method: 'POST',
+        body: formData
+    });
+
+    const result = await safeJson(response);
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Submission failed');
+    }
+
+    return result;
+}
+
+// ========== PHONE INPUT SANITIZER ==========
+function sanitizePhoneInputs() {
+    const phoneFields = document.querySelectorAll('input[type="tel"]');
+
+    phoneFields.forEach((field) => {
+        const clean = () => {
+            field.value = field.value.replace(/\D/g, '').slice(0, 10);
+        };
+
+        field.addEventListener('input', clean);
+        field.addEventListener('paste', () => setTimeout(clean, 0));
+        clean();
+    });
+}
+
+function safeJson(response) {
+    return response.text().then((text) => {
+        const trimmed = (text || '').trim();
+        if (!trimmed) {
+            return response.ok
+                ? { success: true, message: 'Enquiry submitted successfully' }
+                : { success: false, message: 'Invalid server response' };
+        }
+
+        try {
+            return JSON.parse(trimmed);
+        } catch (err) {
+            return response.ok
+                ? { success: true, message: 'Enquiry submitted successfully' }
+                : { success: false, message: trimmed || 'Invalid server response' };
+        }
+    }).catch(() => {
+        return response.ok
+            ? { success: true, message: 'Enquiry submitted successfully' }
+            : { success: false, message: 'Invalid server response' };
+    });
+}
+
+function getCurrentPageSlug() {
+    const path = window.location.pathname.replace(/\/+$/, '');
+    const last = path.split('/').pop() || 'home';
+    return last.replace(/\.html?$/i, '') || 'home';
+}
+
+function getRedirectSlug(form) {
+    const projectField = form.querySelector('[name="project_slug"]') || form.querySelector('[name="project"]');
+    const value = (projectField && projectField.value.trim()) ? projectField.value.trim() : '';
+    return value || getCurrentPageSlug();
+}
+
+// ========== OPTIONAL HELPERS ==========
 function submitBrochureRequest(projectName) {
-    const formData = {
-        type: 'brochure_request',
-        project: projectName,
-        timestamp: new Date().toISOString(),
-        source: 'Finding Home Website'
-    };
-
-    console.log('Brochure request:', formData);
-
-    // Show a simple alert or modal
-    alert(`Thank you for your interest in ${projectName}! Our team will send you the brochure shortly and call you at +91 98990 11033 to discuss details.`);
-
-    // TODO: Send to backend
+    alert(`Thank you for your interest in ${projectName}! Our team will contact you shortly at +91 98990 11033.`);
 }
 
 function quickScheduleViewing(projectName) {
-    // Scroll to contact form and pre-fill project
-    const contactForm = document.getElementById('contact-form');
-    const projectSelect = document.getElementById('project');
+    const form = document.getElementById('viewingForm');
+    if (!form) return;
 
-    if (contactForm && projectSelect) {
-        // Pre-select project
-        const options = projectSelect.options;
-        for (let i = 0; i < options.length; i++) {
-            if (options[i].textContent.includes(projectName)) {
-                projectSelect.selectedIndex = i;
-                break;
-            }
-        }
-
-        // Scroll to form
-        contactForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-        // Focus on name field
-        setTimeout(() => {
-            document.getElementById('name').focus();
-        }, 500);
+    const projectField = form.querySelector('[name="project"]');
+    if (projectField) {
+        projectField.value = projectName;
     }
+
+    form.scrollIntoView({ behavior: 'smooth' });
 }
