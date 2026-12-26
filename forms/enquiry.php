@@ -1,166 +1,221 @@
 <?php
-/**
- * findinghome.in - Central Enquiry Handler
- * Validates form submission, dispatches email via SMTP (using built-in mail or PHPMailer if preferred),
- * logs data durably, and limits rate.
- */
+ini_set('display_errors', '0');
+error_reporting(E_ALL);
+header('Content-Type: application/json; charset=utf-8');
+
 session_start();
-header('Content-Type: application/json');
 
-// --- Configuration ---
-// In a real environment, load these from .env, but for standalone we define here or via getenv()
-$admin_email = getenv('BUSINESS_EMAIL') ?: 'info@findinghome.in';
-$smtp_user   = getenv('SMTP_USER') ?: 'noreply@findinghome.in';
-$smtp_from   = getenv('SMTP_FROM') ?: 'Finding Home';
-$log_file    = __DIR__ . '/../logs/enquiries.log';
-
-// --- Rate Limiting (Basic IP based) ---
-$ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
-$rate_limit_key = 'rate_limit_' . md5($ip);
-$current_time = time();
-
-if (!isset($_SESSION[$rate_limit_key])) {
-    $_SESSION[$rate_limit_key] = [];
-}
-// Clean up old requests (> 1 hour = 3600s)
-$_SESSION[$rate_limit_key] = array_filter($_SESSION[$rate_limit_key], function($timestamp) use ($current_time) {
-    return ($current_time - $timestamp) < 3600;
+register_shutdown_function(function () {
+    $error = error_get_last();
+    if ($error !== null && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+        if (!headers_sent()) {
+            header('Content-Type: application/json; charset=utf-8');
+            http_response_code(500);
+        }
+        echo json_encode([
+            'success' => false,
+            'message' => 'Something went wrong. Please call +91 98990 11033.'
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
 });
 
-// Max 10 requests per hour
-if (count($_SESSION[$rate_limit_key]) >= 10) {
-    http_response_code(429);
-    echo json_encode(['status' => 'error', 'message' => 'Too many requests. Try again later.']);
+set_error_handler(function () {
+    return true;
+});
+
+// ================= CONFIG =================
+$admin_email = 'support@findinghome.in';
+$reply_name   = 'Finding Home';
+$reply_email  = 'support@findinghome.in';
+$site_phone   = '+91 98990 11033';
+
+// The reCAPTCHA secret is not kept in this repository. On the server, set the
+// RECAPTCHA_SECRET_KEY environment variable, or create forms/secrets.php
+// (ignored by git) that returns ['recaptcha_secret' => '...'].
+$recaptcha_secret = getenv('RECAPTCHA_SECRET_KEY') ?: '';
+if ($recaptcha_secret === '' && is_file(__DIR__ . '/secrets.php')) {
+    $secrets = require __DIR__ . '/secrets.php';
+    $recaptcha_secret = is_array($secrets) ? ($secrets['recaptcha_secret'] ?? '') : '';
+}
+
+function respond(bool $success, string $message, array $extra = []): void
+{
+    http_response_code($success ? 200 : 400);
+    echo json_encode(array_merge([
+        'success' => $success,
+        'message' => $message,
+    ], $extra), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
-$_SESSION[$rate_limit_key][] = $current_time;
 
-// --- Allow CORS & Methods ---
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
+function clean($val): string
+{
+    return htmlspecialchars(trim((string) $val), ENT_QUOTES, 'UTF-8');
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['status' => 'error', 'message' => 'Method not allowed']);
-    exit;
+function derivePageLabel(array $data): string
+{
+    $preferred = trim((string)($data['page_name'] ?? $data['project'] ?? $data['project_slug'] ?? ''));
+    if ($preferred !== '') {
+        return clean($preferred);
+    }
+
+    $landing = trim((string)($data['landing_page'] ?? ''));
+    if ($landing !== '') {
+        $path = parse_url($landing, PHP_URL_PATH);
+        if (!is_string($path) || $path === '') {
+            $path = $landing;
+        }
+        $path = trim($path, '/');
+        if ($path === '' || strtolower($path) === 'index.html') {
+            return 'Home';
+        }
+        $slug = preg_replace('/\.html?$/i', '', $path);
+        $slug = str_replace(['-', '_'], ' ', $slug);
+        return ucwords(trim($slug)) ?: 'Home';
+    }
+
+    return 'Home';
 }
 
-// --- Data Extraction ---
-$is_json = (strpos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== false);
-if ($is_json) {
-    $data = json_decode(file_get_contents('php://input'), true) ?: [];
-} else {
-    $data = $_POST;
+function normalizeSource(string $source): string
+{
+    $source = strtolower(trim($source));
+    return $source === 'popup' ? 'popup' : 'normal';
 }
 
-// --- Validation and Sanitization ---
-function sanitize($str) { return htmlspecialchars(trim($str ?? ''), ENT_QUOTES, 'UTF-8'); }
+function verifyRecaptcha(string $secret, string $response): bool
+{
+    if ($response === '') {
+        return false;
+    }
 
-$name         = sanitize($data['name'] ?? '');
-$email        = filter_var(trim($data['email'] ?? ''), FILTER_SANITIZE_EMAIL);
-$mobile       = preg_replace('/\D/', '', $data['mobile'] ?? '');
-$project      = sanitize($data['project'] ?? '');
-$message      = sanitize($data['message'] ?? '');
-$consent      = $data['consent'] ?? '';
-$utm_source   = sanitize($data['utm_source'] ?? '');
-$utm_medium   = sanitize($data['utm_medium'] ?? '');
-$utm_campaign = sanitize($data['utm_campaign'] ?? '');
-$landing_page = sanitize($data['landing_page'] ?? '');
-$referrer     = sanitize($data['referrer'] ?? '');
-$ga_client_id = sanitize($data['ga_client_id'] ?? '');
-
-$errors = [];
-
-if (empty($name)) { $errors['name'] = 'Name is required'; }
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) { $errors['email'] = 'Valid email is required'; }
-if (strlen($mobile) < 10 || strlen($mobile) > 12) { $errors['mobile'] = 'Valid mobile number (10-12 digits) is required'; }
-if (empty($project)) { $errors['project'] = 'Project is required'; }
-if ($consent !== true && $consent !== 'true' && $consent !== 'on') { $errors['consent'] = 'Consent is required'; }
-
-if (!empty($errors)) {
-    http_response_code(400);
-    $first_error_key = array_key_first($errors);
-    echo json_encode([
-        'status' => 'error', 
-        'error' => $first_error_key, 
-        'message' => $errors[$first_error_key]
+    $payload = http_build_query([
+        'secret'   => $secret,
+        'response' => $response,
     ]);
-    exit;
+
+    $result = false;
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init();
+        curl_setopt_array($ch, [
+            CURLOPT_URL => 'https://www.google.com/recaptcha/api/siteverify',
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $payload,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 15,
+            CURLOPT_CONNECTTIMEOUT => 10,
+        ]);
+        $result = curl_exec($ch);
+        curl_close($ch);
+    } else {
+        $context = stream_context_create([
+            'http' => [
+                'method'  => 'POST',
+                'header'  => "Content-Type: application/x-www-form-urlencoded\r\n" .
+                             "Content-Length: " . strlen($payload) . "\r\n",
+                'content' => $payload,
+                'timeout' => 15,
+            ],
+        ]);
+        $result = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $context);
+    }
+
+    if (!$result) {
+        return false;
+    }
+
+    $decoded = json_decode($result, true);
+    return !empty($decoded['success']);
 }
 
-// --- Mask Data for Log ---
-$mobile_masked = (strlen($mobile) > 3) ? str_repeat('*', strlen($mobile) - 3) . substr($mobile, -3) : $mobile;
+function saveLeadToLog(array $data): void
+{
+    $logFile = __DIR__ . '/submissions.log';
+    $line = sprintf(
+        "%s | %s | %s | %s | %s | %s | %s\n",
+        date('c'),
+        str_replace(["\r", "\n", "|"], ' ', $data['full_name'] ?? ''),
+        str_replace(["\r", "\n", "|"], ' ', $data['phone'] ?? ''),
+        str_replace(["\r", "\n", "|"], ' ', $data['email'] ?? ''),
+        str_replace(["\r", "\n", "|"], ' ', $data['property_type'] ?? ''),
+        str_replace(["\r", "\n", "|"], ' ', $data['budget'] ?? ''),
+        str_replace(["\r", "\n", "|"], ' ', $data['call_time'] ?? '')
+    );
+    @file_put_contents($logFile, $line, FILE_APPEND | LOCK_EX);
+}
 
-// --- Construct Email ---
-$subject = "New Enquiry — {$project} — {$name}";
-$timestamp = date('c');
-$ua = sanitize($_SERVER['HTTP_USER_AGENT'] ?? 'Unknown');
+function sendMailFallback(string $to, string $subject, string $html, string $fromEmail, string $fromName): bool
+{
+    $headers = [];
+    $headers[] = 'MIME-Version: 1.0';
+    $headers[] = 'Content-Type: text/html; charset=UTF-8';
+    $headers[] = 'From: ' . sprintf('%s <%s>', $fromName, $fromEmail);
+    $headers[] = 'Reply-To: ' . $fromEmail;
+    $headers[] = 'X-Mailer: PHP/' . phpversion();
 
-$body = "New Enquiry — {$project} — {$name}\n";
-$body .= "Time: {$timestamp}\n";
-$body .= "IP: {$ip}\n";
-$body .= "User-Agent: {$ua}\n\n";
-$body .= "Name: {$name}\n";
-$body .= "Email: {$email}\n";
-$body .= "Mobile: {$mobile}\n";
-$body .= "Project: {$project}\n";
-$body .= "Message: {$message}\n\n";
-$body .= "UTM:\n";
-$body .= "  utm_source: " . ($utm_source ?: 'N/A') . "\n";
-$body .= "  utm_medium: " . ($utm_medium ?: 'N/A') . "\n";
-$body .= "  utm_campaign: " . ($utm_campaign ?: 'N/A') . "\n";
-$body .= "Landing page: " . ($landing_page ?: 'N/A') . "\n";
-$body .= "Referrer: " . ($referrer ?: 'N/A') . "\n";
-$body .= "GA Client ID: " . ($ga_client_id ?: 'N/A') . "\n";
+    return @mail($to, $subject, $html, implode("\r\n", $headers));
+}
 
-// --- Email Dispatch using PHP mail (or fallback to queue if fail) ---
-$headers = [
-    "From: {$smtp_from} <{$smtp_user}>",
-    "Reply-To: {$email}",
-    "X-Mailer: PHP/" . phpversion()
-];
+try {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        respond(false, 'Invalid request');
+    }
 
-// Note: To use genuine SMTP in core PHP without PHPMailer, mail() delegates to local sendmail. 
-// Standard hosting does this automatically securely with DKIM if domain is setup.
-$mail_sent = @mail($admin_email, $subject, $body, implode("\r\n", $headers));
-$mail_status = $mail_sent ? 'sent' : 'queued';
+    $data = $_POST;
 
-// --- Durable Logging ---
-$log_dir = dirname($log_file);
-if (!is_dir($log_dir)) { @mkdir($log_dir, 0755, true); }
+    $recaptcha_response = trim((string)($data['g-recaptcha-response'] ?? ''));
+    if (!verifyRecaptcha($recaptcha_secret, $recaptcha_response)) {
+        respond(false, 'Please verify the captcha and try again.');
+    }
 
-$unique_id = 'ENQ-' . time() . '-' . rand(1000, 9999);
+    $name         = clean($data['full_name'] ?? $data['name'] ?? '');
+    $phone        = preg_replace('/\D+/', '', (string)($data['phone'] ?? ''));
+    $email        = filter_var((string)($data['email'] ?? ''), FILTER_SANITIZE_EMAIL);
+    $propertyType = clean($data['property_type'] ?? $data['propertyType'] ?? '');
+    $budget       = clean($data['budget'] ?? '');
+    $callTime     = clean($data['call_time'] ?? $data['callTime'] ?? '');
+    $formSource   = normalizeSource((string)($data['form_source'] ?? 'normal'));
+    $pageLabel    = derivePageLabel($data);
+    $message      = clean($data['message'] ?? '');
 
-$log_entry = [
-    'id' => $unique_id,
-    'timestamp' => $timestamp,
-    'project' => $project,
-    'email' => $email,
-    'mobile_masked' => $mobile_masked,
-    'ip' => $ip,
-    'ua' => $ua,
-    'utm_source' => $utm_source,
-    'utm_medium' => $utm_medium,
-    'utm_campaign' => $utm_campaign,
-    'landing_page' => $landing_page,
-    'referrer' => $referrer,
-    'ga_client_id' => $ga_client_id,
-    'mail_status' => $mail_status
-];
+    if ($name === '') {
+        respond(false, 'Name required');
+    }
 
-@file_put_contents($log_file, json_encode($log_entry) . "\n", FILE_APPEND | LOCK_EX);
+    if (strlen($phone) !== 10) {
+        respond(false, 'Valid 10-digit phone number required');
+    }
 
-// --- Response ---
-$is_ajax = (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') || $is_json;
+    if ($propertyType === '') {
+        respond(false, 'Property type required');
+    }
 
-if ($is_ajax) {
-    echo json_encode(['status' => 'ok', 'message' => 'enquiry received', 'id' => $unique_id]);
-} else {
-    // Normal browser form submission redirect
-    $redirect_url = '/thank-you.html?project=' . urlencode($project);
-    header("Location: {$redirect_url}");
-    http_response_code(302);
-    exit;
+    if ($budget === '') {
+        respond(false, 'Budget range required');
+    }
+
+    if ($callTime === '') {
+        respond(false, 'Preferred call time required');
+    }
+
+    $subject = 'New Enquiry - Finding Home';
+    $body = "
+<h3>New Lead Received</h3>
+<p><b>Source:</b> {$formSource} - {$pageLabel}</p>
+<p><b>Name:</b> {$name}</p>
+<p><b>Phone:</b> {$phone}</p>
+<p><b>Property Type:</b> {$propertyType}</p>
+<p><b>Budget:</b> {$budget}</p>
+<p><b>Preferred Call Time:</b> {$callTime}</p>
+<p><b>Message:</b> {$message}</p>
+";
+
+    saveLeadToLog($data);
+
+    $mailSent = sendMailFallback($admin_email, $subject, $body, $reply_email, $reply_name);
+    respond(true, $mailSent ? 'Enquiry submitted successfully' : 'Enquiry received successfully');
+} catch (Throwable $e) {
+    respond(false, 'Something went wrong. Please call +91 98990 11033.');
 }

@@ -1,0 +1,4 @@
+# Keep the enquiry log and server secrets from being opened in a browser
+<FilesMatch "\.(log|ini)$|^secrets\.php$">
+    Require all denied
+</FilesMatch>

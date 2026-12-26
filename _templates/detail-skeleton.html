@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  FINDING HOME — PROPERTY DETAIL PAGE SKELETON
+  Fill every {{...}} from the OLD page for the same slug in
+  ../Finding-home-website-assets/. Preserve ALL text content,
+  RERA/QR data, meta tags, JSON-LD, analytics blocks verbatim.
+  Section order is fixed. Delete a section ONLY if the old page
+  has no content for it.
+============================================================ -->
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>{{OLD PAGE TITLE VERBATIM}}</title>
+<!-- {{ALL meta tags (description, robots, OG, twitter) from old page VERBATIM}} -->
+<!-- {{ALL analytics blocks from old page VERBATIM: gtag G-Y5GJHVWE8Z, gtag AW-17579496573, GTM-5K33TZ97, gtag_report_conversion, Meta Pixel}} -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+<link as="image" href="images/{{hero image filename}}" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..750&family=Rubik:wght@300..700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="favicon.ico" rel="icon" type="image/ico"/>
+<link href="favicon.png" rel="apple-touch-icon"/>
+<!-- {{JSON-LD schema script(s) from old page VERBATIM}} -->
+</head>
+<body>
+<!-- {{GTM noscript iframe VERBATIM}} -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- HEADER: copy exactly from finding-home-new/index.html, but:
+     1. add class "is-inner" to <header> (solid nav on inner pages)
+     2. set the correct nav item "active" for this page's category -->
+<header class="header is-inner" id="header"> ... </header>
+
+<main id="main" role="main">
+
+<!-- 1. DETAIL HERO -->
+<section class="detail-hero" id="hero">
+<img alt="{{old hero img alt}}" class="detail-hero-bg" decoding="async" fetchpriority="high" loading="eager" src="images/{{hero image}}"/>
+<!-- UPRERA QR compliance overlay: preserve ALL data lines from old .qr-overlay -->
+<div class="qr-strip qr-strip--hero">
+<img alt="{{old QR img alt}}" decoding="async" loading="lazy" src="images/{{qr image}}"/>
+<div class="qr-text">
+<span class="qr-rera">{{Project}} | {{UPRERA code}}</span>
+<span>{{account line}}</span>
+<span>{{bank line}}</span>
+<span>{{ifsc / name lines...}}</span>
+</div>
+</div>
+<div class="detail-hero-content">
+<span class="detail-hero-badge">{{old landing-hero-badge text}}</span>
+<h1>{{project name}}</h1>
+<p class="detail-hero-sub">{{old landing-hero-sub}}</p>
+<div class="detail-hero-cta">
+<a class="btn btn-primary btn-large" href="#enquiry">Enquire Now</a>
+<a class="btn btn-secondary btn-large" href="tel:+919899011033">Call +91 98990 11033</a>
+</div>
+<div class="hero-quick-actions">
+<!-- one .hero-quick-link per old quick link, same anchors -->
+<a class="hero-quick-link" href="#overview">Overview</a>
+</div>
+</div>
+</section>
+
+<!-- 2. BREADCRUMB (inside a plain section on cream) -->
+<section class="section" style="padding-block:var(--space-3) 0;">
+<div class="container">
+<nav aria-label="Breadcrumb" class="breadcrumb" style="color:var(--text);margin-bottom:0;">
+<a href="index.html">Home</a><span class="sep">›</span><a href="{{category listing page}}">{{category}}</a><span class="sep">›</span><span>{{project name}}</span>
+</nav>
+</div>
+</section>
+
+<!-- 3. OVERVIEW / DESCRIPTION: all old paragraphs verbatim -->
+<section class="section" id="overview" style="padding-block:var(--space-5);">
+<div class="container">
+<div class="prose">
+<span class="eyebrow">Project Overview</span>
+<h2>{{old overview h2}}</h2>
+<p>{{ALL old description paragraphs verbatim}}</p>
+</div>
+</div>
+</section>
+
+<!-- 4. HIGHLIGHTS / ENGINEERING METRICS -->
+<section class="section section--flush" id="highlights" style="padding-bottom:var(--space-6);">
+<div class="container">
+<div class="section-header">
+<span class="section-label">{{old section-label}}</span>
+<h2 class="section-title">{{old section title}}</h2>
+</div>
+<div class="highlight-grid">
+<!-- one per old .highlight-card, keep icon <i> classes -->
+<div class="highlight-card">
+<div class="highlight-icon"><i class="{{fa icon}}"></i></div>
+<div><h4>{{title}}</h4><p>{{text}}</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5. PRICING (if old page has pricing-section): use .price-table inside .table-scroll; keep all rows/disclaimers -->
+<section class="section theme-dark" id="floor-plans">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Pricing &amp; Layouts</span>
+<h2 class="section-title">{{old pricing title}}</h2>
+</div>
+<div class="table-scroll" style="background:var(--cream);border-radius:var(--radius);padding:var(--space-2);color:var(--text);">
+<table class="price-table">{{old pricing rows}}</table>
+</div>
+<!-- any old pricing notes/disclaimer paragraphs below the table -->
+</div>
+</section>
+
+<!-- 6. AMENITIES -->
+<section class="section" id="amenities">
+<div class="container">
+<div class="section-header">
+<span class="section-label">{{old label}}</span>
+<h2 class="section-title">{{old title}}</h2>
+</div>
+<div class="amenity-grid">
+<!-- one per old .amenity-chip, keep icons -->
+<div class="amenity"><i class="{{fa icon}}"></i><span>{{text}}</span></div>
+</div>
+</div>
+</section>
+
+<!-- 7. LOCATION -->
+<section class="section section--flush" id="location" style="padding-bottom:var(--space-6);">
+<div class="container">
+<div class="section-header">
+<span class="section-label">{{old label}}</span>
+<h2 class="section-title">{{old title}}</h2>
+</div>
+<div class="location-grid">
+<div class="location-map">{{old iframe verbatim}}</div>
+<div>
+<h3>{{old landmarks h3}}</h3>
+<ul class="landmarks-list">{{old li items with icons}}</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 8. WHY ACQUIRE / BENEFITS sections (old benefits-section): render as numbered laws -->
+<section class="section theme-darker" id="benefits">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Investment Rationale</span>
+<h2 class="section-title">{{old benefits title}}</h2>
+</div>
+<div class="law-list">
+<!-- one .law-item per old benefit card/point -->
+<div class="law-item"><div><h4>{{benefit title}}</h4><p>{{benefit text}}</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- 9. BROCHURE / DOCUMENTS (old documents-section): statement + CTA -->
+<section class="section" id="brochure">
+<div class="container statement">
+<span class="eyebrow">Documentation</span>
+<h2>{{old documents h2}}</h2>
+<p class="statement-sub">{{old documents text}}</p>
+<div><a class="btn btn-primary btn-large" href="#enquiry">Request Brochure</a></div>
+</div>
+</section>
+
+<!-- 10. FAQ -->
+<section class="section section--flush" id="faq" style="padding-bottom:var(--space-6);">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Common Questions</span>
+<h2 class="section-title">{{old FAQ title}}</h2>
+</div>
+<div class="faq-list">
+<!-- one per old FAQ item -->
+<details class="faq-item"><summary>{{question}}</summary><div class="faq-answer"><p>{{answer}}</p></div></details>
+</div>
+</div>
+</section>
+
+<!-- 11. ENQUIRY FORM (old landing-enquiry-section): theme-dark, same fields/IDs as index.html
+     contact form, PLUS hidden project field if old form has one. id must stay "viewingForm".
+     Wrap in section id="enquiry" (also add id="site-visit" if old quick links use it). -->
+<section class="section theme-dark" id="enquiry">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Get In Touch</span>
+<h2 class="section-title">{{old enquiry h2}}</h2>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<p class="lead">{{old enquiry intro text}}</p>
+<div class="contact-details">
+<p class="contact-detail-line"><i class="fas fa-phone"></i> <a href="tel:+919899011033">+91 98990 11033</a></p>
+<p class="contact-detail-line"><i class="fas fa-certificate"></i> <span>Agent RERA: UPRERAAGT14297</span></p>
+</div>
+</div>
+<div class="contact-form-container">
+<form action="/forms/enquiry.php" class="contact-form" id="viewingForm" method="POST">
+<input name="form_source" type="hidden" value="{{page slug}}"/>
+{{hidden project field if present in old form}}
+{{same form-group fields as index.html: full_name, phone, property_type, budget, call_time, recaptcha, submit}}
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 12. LEGAL: old legal-section paragraph verbatim -->
+<section class="legal-section">
+<div class="container"><p>{{old legal disclaimer verbatim}}</p></div>
+</section>
+</main>
+
+<!-- FOOTER: copy exactly from finding-home-new/index.html -->
+<footer class="footer"> ... </footer>
+
+<!-- SUCCESS MODAL + POPUP CALLBACK FORM + FLOATS: copy exactly from finding-home-new/index.html -->
+
+<!-- Scripts: same as index.html -->
+<script defer src="js/main.js"></script>
+<script defer src="js/forms.js"></script>
+<script defer src="js/site-config.js"></script>
+<script defer src="js/recaptcha.js"></script>
+<script defer src="js/popup-form.js"></script>
+<script defer src="js/mobile-menu.js"></script>
+<script async defer src="https://www.google.com/recaptcha/api.js"></script>
+</body>
+</html>
